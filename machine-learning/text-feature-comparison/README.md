@@ -41,13 +41,15 @@ Both models one-hot encode task type, priority and history source, ignoring unkn
 
 ## Run the experiments
 
+Open the [Jupyter notebook](text_feature_comparison.ipynb) for the complete workflow with embedded results. The [root requirements file](../../requirements.txt) includes the experiment and notebook dependencies.
+
 Use Python 3.13. Run these commands from the repository root.
 
 ```bash
 python3.13 -m venv venv/text-features
 source venv/text-features/bin/activate
-cd machine-learning/text-feature-comparison
 python -m pip install -r requirements.txt
+cd machine-learning/text-feature-comparison
 
 # Populate the embedding cache, then time both runs with that cache populated.
 python minilm-ridge/train.py
