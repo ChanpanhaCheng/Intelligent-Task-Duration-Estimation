@@ -1,0 +1,199 @@
+{
+  "dataset": {
+    "dataset_sha256": "4a2229afe70675746c5872460473ba3416a332a68d162520f4fc21293f1d9898",
+    "data_validation": {
+      "original_records": 1767,
+      "final_records": 1767,
+      "removed_records": 0,
+      "removal_reasons": {
+        "exact_duplicate": 0,
+        "invalid_identity": 0,
+        "ambiguous_duplicate_identity": 0,
+        "missing_or_invalid_timestamp": 0,
+        "start_before_creation": 0,
+        "resolution_before_start": 0
+      },
+      "invalid_date_strings": {
+        "Created": 0,
+        "actual_start_date": 0,
+        "Resolved": 0
+      },
+      "numeric_fields": {
+        "target_exported": {
+          "missing": 0,
+          "non_numeric": 0,
+          "infinite": 0,
+          "negative": 0
+        },
+        "assignee_average_exported": {
+          "missing": 0,
+          "non_numeric": 0,
+          "infinite": 0,
+          "negative": 0
+        },
+        "prior_count_exported": {
+          "missing": 0,
+          "non_numeric": 0,
+          "infinite": 0,
+          "negative": 0
+        },
+        "priority_value": {
+          "missing": 0,
+          "non_numeric": 0,
+          "infinite": 0,
+          "negative": 0
+        }
+      },
+      "targets_recovered_from_timestamps": 0,
+      "targets_reconciled_to_timestamps": 0,
+      "retained_zero_day_targets": 0,
+      "unmapped_types": [],
+      "unmapped_priorities": []
+    },
+    "split": {
+      "validation_starts": "2025-12-09T15:21:45.567000+00:00",
+      "test_starts": "2026-06-30T12:08:33.001000+00:00",
+      "candidate_sizes": {
+        "train": 1236,
+        "val": 265,
+        "test": 266
+      },
+      "sizes": {
+        "train": 1222,
+        "val": 251,
+        "test": 266
+      },
+      "label_maturity_exclusions": {
+        "train": 14,
+        "val": 14,
+        "test": 0
+      }
+    },
+    "history_audit": {
+      "train": {
+        "rows_checked": 1222,
+        "all_fields_match": 3,
+        "exported_count_greater": 1219,
+        "rebuilt_sources": {
+          "assignee": 1147,
+          "global_median": 74,
+          "unavailable": 1
+        }
+      },
+      "val": {
+        "rows_checked": 251,
+        "all_fields_match": 8,
+        "exported_count_greater": 243,
+        "rebuilt_sources": {
+          "assignee": 247,
+          "global_median": 4
+        }
+      }
+    },
+    "reserved_test_scored": false
+  },
+  "representation": "minilm",
+  "feature_dimensions": {
+    "minilm_title_clean": 384,
+    "minilm_description_clean": 384,
+    "task_type_standard": 11,
+    "priority_standard": 5,
+    "average_source": 3,
+    "assignee_average_completion_days": 1,
+    "prior_completed_tasks_used": 1
+  },
+  "feature_count": 789,
+  "minilm": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "max_sequence_length": 256,
+    "normalize_embeddings": true,
+    "precision": "float32",
+    "batch_size": 32,
+    "device": "cpu",
+    "backend": "torch",
+    "truncation_side": "right",
+    "input_column": "combined_text"
+  },
+  "tfidf": null,
+  "ridge": {
+    "selected_alpha": 100.0,
+    "solver": "lsqr",
+    "tol": 1e-08,
+    "max_iter": 10000,
+    "selected_fit_seconds": 0.0030237920582294464,
+    "search_fit_seconds": 0.0902497093193233,
+    "search": [
+      {
+        "alpha": 0.01,
+        "training_seconds": 0.052143499720841646,
+        "validation_mae_days": 20.835744662074053
+      },
+      {
+        "alpha": 0.1,
+        "training_seconds": 0.01937541738152504,
+        "validation_mae_days": 14.818250325681669
+      },
+      {
+        "alpha": 1.0,
+        "training_seconds": 0.008312041871249676,
+        "validation_mae_days": 10.742125074803798
+      },
+      {
+        "alpha": 10.0,
+        "training_seconds": 0.0047304159961640835,
+        "validation_mae_days": 9.024996871087598
+      },
+      {
+        "alpha": 100.0,
+        "training_seconds": 0.0030237920582294464,
+        "validation_mae_days": 8.516830650806027
+      },
+      {
+        "alpha": 1000.0,
+        "training_seconds": 0.00266454229131341,
+        "validation_mae_days": 8.588691873261793
+      }
+    ]
+  },
+  "feature_fit_seconds": 0.026482874993234873,
+  "transforms": {
+    "train": {
+      "minilm_seconds": 0.04036516696214676,
+      "assembly_seconds": 0.005516374949365854,
+      "cache_files_present": 2,
+      "truncated": {
+        "title_clean": 0,
+        "description_clean": 117
+      }
+    },
+    "val": {
+      "minilm_seconds": 0.018448499962687492,
+      "assembly_seconds": 0.0033775418996810913,
+      "cache_files_present": 2,
+      "truncated": {
+        "title_clean": 0,
+        "description_clean": 48
+      }
+    }
+  },
+  "feature_extraction_seconds": 0.09419045876711607,
+  "runtime": {
+    "python": "3.13.7",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "cpu_threads": 1,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.24.1",
+      "tokenizers": "0.23.3",
+      "torch": "2.15.0"
+    }
+  }
+}

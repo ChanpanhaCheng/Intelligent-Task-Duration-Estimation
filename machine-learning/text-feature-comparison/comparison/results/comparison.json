@@ -1,0 +1,72 @@
+{
+  "validation": {
+    "Median baseline": {
+      "mae_days": 4.769495210258964,
+      "rmse_days": 13.606857149166188,
+      "r2": -0.10108171190555626
+    },
+    "MiniLM": {
+      "mae_days": 8.516830650806027,
+      "rmse_days": 13.688480556883599,
+      "r2": -0.1143314438703198
+    },
+    "Hybrid": {
+      "mae_days": 8.502188420129167,
+      "rmse_days": 13.695089215824028,
+      "r2": -0.11540767933965368
+    }
+  },
+  "hybrid_validation_improvement": {
+    "mae_days": {
+      "absolute": 0.014642230676859214,
+      "percent": 0.1719211203932238
+    },
+    "rmse_days": {
+      "absolute": -0.0066086589404292795,
+      "percent": -0.04827898109630545
+    },
+    "r2": {
+      "absolute": -0.001076235469333886,
+      "percent": null
+    }
+  },
+  "selected_on_validation_mae": "Hybrid",
+  "feature_counts": {
+    "MiniLM": 789,
+    "Hybrid": 6427
+  },
+  "times_seconds": {
+    "Feature extraction": [
+      0.09419045876711607,
+      0.2484146668575704
+    ],
+    "Selected Ridge fit": [
+      0.0030237920582294464,
+      0.02306225011125207
+    ],
+    "Validation batch prediction": [
+      9.841634891927242e-05,
+      0.0003023543395102024
+    ]
+  },
+  "minilm_cache_files_present_by_split": {
+    "MiniLM": {
+      "train": 2,
+      "val": 2
+    },
+    "Hybrid": {
+      "train": 2,
+      "val": 2
+    }
+  },
+  "feature_timing_cache_states_match": true,
+  "mean_paraphrase_range_days": {
+    "Hybrid": 0.6545168748821993,
+    "MiniLM": 0.6646522869354758
+  },
+  "mean_paraphrase_std_days": {
+    "Hybrid": 0.2797045635624557,
+    "MiniLM": 0.2778717545352501
+  },
+  "reserved_test_scored": false
+}

@@ -1,0 +1,16 @@
+scenario,variant,title_clean,description_clean,task_type_standard,priority_standard,assignee_average_completion_days,prior_completed_tasks_used,average_source,MiniLM,Hybrid
+Authentication error,1,Fix login bug,Users with valid credentials get an error when signing in.,Bug Fix,Normal,2.0,5,assignee,10.060257580231498,10.123249349573044
+Authentication error,2,Resolve authentication issue,Correct the error when users authenticate with valid credentials.,Bug Fix,Normal,2.0,5,assignee,10.566927703016354,10.584385455149851
+Authentication error,3,Repair sign-in error,Valid credentials are rejected during sign-in.,Bug Fix,Normal,2.0,5,assignee,10.206124317558881,10.112623116622913
+CSV reporting,1,Add CSV export to the activity report,Let users download filtered activity rows as a CSV file.,Feature Development,Normal,2.0,5,assignee,17.442703482147735,17.373722436394274
+CSV reporting,2,Enable comma-separated report downloads,Allow the current activity report results to be saved as CSV.,Feature Development,Normal,2.0,5,assignee,17.247887736017717,17.0921536812544
+CSV reporting,3,Download filtered activity as CSV,Add an export action for the activity rows shown in the report.,Feature Development,Normal,2.0,5,assignee,17.607855740315614,17.472245949284748
+Timeout configuration,1,Document the API timeout option,Explain how to set the request timeout and include an example value.,Documentation,Normal,2.0,5,assignee,17.060381622331015,17.03401870310716
+Timeout configuration,2,Explain request timeout configuration,Update the API guide with an example of changing the timeout.,Documentation,Normal,2.0,5,assignee,16.50186677341607,16.442544342971473
+Timeout configuration,3,Add an API timeout example,Show in the documentation how to configure the request timeout.,Documentation,Normal,2.0,5,assignee,16.129540948487715,15.93222484056642
+Retry regression test,1,Test retry after a temporary network error,Add regression coverage verifying a transient failure is retried once.,Test,Normal,2.0,5,assignee,14.191350273873974,14.372552834133401
+Retry regression test,2,Cover a single retry on transient failure,Write a test that checks the client retries once after a network error.,Test,Normal,2.0,5,assignee,15.056553547260815,15.106163339870523
+Retry regression test,3,Add a regression test for network retries,Assert that a temporary network failure triggers exactly one retry.,Test,Normal,2.0,5,assignee,14.391002107545084,14.485824988174262
+Pagination performance,1,Speed up large issue lists,Paginate issue records in the database to avoid loading every row.,Improvement,Normal,2.0,5,assignee,13.74415771363676,13.519135880766733
+Pagination performance,2,Move issue pagination to the database,Query one page of issues at a time to improve list performance.,Improvement,Normal,2.0,5,assignee,13.281160423412432,13.11310155684737
+Pagination performance,3,Avoid fetching the entire issue list,Apply pagination at query time to speed up large lists.,Improvement,Normal,2.0,5,assignee,13.083578353272275,12.933810481190887
