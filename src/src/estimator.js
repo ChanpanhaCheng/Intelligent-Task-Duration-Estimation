@@ -31,33 +31,42 @@
 export const MS_PER_DAY = 86_400_000;
 
 export const RESEARCH_BENCHMARKS = Object.freeze({
-  canonicalMedianDays: 0.93,
-  canonicalP95Days: 49.3,
-  challengerName: 'A3 TF-IDF Ridge',
-  referenceName: 'Training Median',
+  canonicalMedianDays: 0.94,
+  canonicalP95Days: 47.96,
+  challengerName: 'TF-IDF + Assignee Ridge',
+  referenceName: 'Dataset Median',
   challengerValMaeDays: 4.635,
   challengerSubsetGainPct: 3.8,
-  canonicalCohortCount: 1473,
-  verifiedJiraCohortCount: 1185,
-  modelVersion: 'a3-tfidf-ridge-demo-v1',
+  canonicalCohortCount: 1767,
+  verifiedJiraCohortCount: 1767,
+  modelVersion: 'ridge-tfidf-csv-v1',
 });
 
 export const TASK_TYPES = [
   'Task',
-  'Bug',
+  'Bug Fix',
   'Improvement',
-  'New Feature',
+  'Technical task',
   'Sub-task',
-  'Maintenance',
+  'Feature Development',
+  'Test',
+  'Dependency',
+  'Story',
+  'Documentation',
+  'Epic',
+  'Wish',
+  'Dependency upgrade',
 ];
 
-export const PRIORITIES = [
-  'Normal',
-  'Major',
-  'Minor',
-  'Critical',
-  'Blocker',
-];
+export const PRIORITIES = ['Lowest', 'Low', 'Normal', 'High', 'Highest'];
+
+export const PRIORITY_VALUES = Object.freeze({
+  Lowest: 1,
+  Low: 2,
+  Normal: 3,
+  High: 4,
+  Highest: 5,
+});
 
 export const PROJECTS = [
   'Oak',
@@ -66,6 +75,7 @@ export const PROJECTS = [
   'OFBiz',
   'MyFaces',
   'Tapestry',
+  'GitLab',
 ];
 
 export const PROJECT_KEY_PREFIX = Object.freeze({
@@ -75,26 +85,65 @@ export const PROJECT_KEY_PREFIX = Object.freeze({
   OFBiz: 'OFBIZ',
   MyFaces: 'MYFACES',
   Tapestry: 'TAP5',
+  GitLab: 'gitlab#',
 });
 
-// Log-space weights calibrated around log1p(0.93) ≈ 0.6575
+export function normalizeTaskType(raw) {
+  if (!raw || typeof raw !== 'string') return 'Task';
+  const trimmed = raw.trim();
+  if (trimmed.toLowerCase() === 'bug') return 'Bug Fix';
+  const match = TASK_TYPES.find((t) => t.toLowerCase() === trimmed.toLowerCase());
+  return match || 'Task';
+}
+
+export function normalizePriority(raw) {
+  if (!raw || typeof raw !== 'string') return 'Normal';
+  const trimmed = raw.trim();
+  const match = PRIORITIES.find((p) => p.toLowerCase() === trimmed.toLowerCase());
+  return match || 'Normal';
+}
+
+export function deriveProjectFromIssueKey(issueKey, fallback = 'Oak') {
+  if (!issueKey || typeof issueKey !== 'string') {
+    return PROJECTS.includes(fallback) ? fallback : 'Oak';
+  }
+  const trimmed = issueKey.trim();
+  const upper = trimmed.toUpperCase();
+  if (trimmed.toLowerCase().startsWith('gitlab#')) return 'GitLab';
+  if (upper.startsWith('OAK-')) return 'Oak';
+  if (upper.startsWith('SLING-')) return 'Sling';
+  if (upper.startsWith('WW-')) return 'Struts';
+  if (upper.startsWith('OFBIZ-')) return 'OFBiz';
+  if (upper.startsWith('MYFACES-')) return 'MyFaces';
+  if (upper.startsWith('TAP5-')) return 'Tapestry';
+  return PROJECTS.includes(fallback) ? fallback : 'Oak';
+}
+
+// Log-space weights calibrated around log1p(0.94) ≈ 0.6627
 const BASE_LOG_INTERCEPT = Math.log1p(RESEARCH_BENCHMARKS.canonicalMedianDays);
 
 const TASK_TYPE_LOG_WEIGHTS = Object.freeze({
   'Sub-task': -0.18,
-  Maintenance: -0.06,
+  'Technical task': -0.08,
+  Documentation: -0.14,
+  Dependency: -0.1,
+  'Dependency upgrade': -0.1,
+  Test: -0.04,
   Task: 0.04,
-  Bug: 0.22,
-  Improvement: 0.3,
-  'New Feature': 0.85,
+  'Bug Fix': 0.2,
+  Improvement: 0.28,
+  Story: 0.42,
+  Wish: 0.35,
+  'Feature Development': 0.72,
+  Epic: 0.85,
 });
 
 const PRIORITY_LOG_WEIGHTS = Object.freeze({
-  Minor: -0.1,
+  Lowest: -0.16,
+  Low: -0.08,
   Normal: 0.0,
-  Major: 0.14,
-  Critical: 0.32,
-  Blocker: 0.1, // Blockers often receive expedited triage, offsetting complexity
+  High: 0.16,
+  Highest: 0.24,
 });
 
 const PROJECT_LOG_WEIGHTS = Object.freeze({
@@ -104,6 +153,7 @@ const PROJECT_LOG_WEIGHTS = Object.freeze({
   OFBiz: 0.26,
   MyFaces: 0.1,
   Tapestry: 0.16,
+  GitLab: 0.08,
 });
 
 // Deterministic TF-IDF surrogate vocabulary (log-space additive weights)
@@ -371,7 +421,7 @@ export function generateIssueKey(project, title, workStartUtc) {
   const prefix = PROJECT_KEY_PREFIX[project] || 'TASK';
   const seed = `${project}|${title}|${workStartUtc}`;
   const num = 1000 + (fnv1aHash(seed) % 8900);
-  return `${prefix}-${num}`;
+  return prefix === 'gitlab#' ? `gitlab#${num}` : `${prefix}-${num}`;
 }
 
 /**
@@ -385,13 +435,16 @@ export function estimateWorkStartDuration(input) {
   const descriptionTrimmed = rawDescription.trim();
   const isTitleOnly = descriptionTrimmed.length === 0;
 
-  const taskType = TASK_TYPES.includes(input.taskType) ? input.taskType : 'Task';
-  const priority = PRIORITIES.includes(input.priority) ? input.priority : 'Normal';
-  const project = PROJECTS.includes(input.project) ? input.project : 'Oak';
+  const taskType = normalizeTaskType(input.taskType);
+  const priority = normalizePriority(input.priority);
+  const priorityValue = PRIORITY_VALUES[priority] ?? 3;
+  const project = PROJECTS.includes(input.project)
+    ? input.project
+    : deriveProjectFromIssueKey(input.issueKey, 'Oak');
   const predictionAtUtc = normalizeUtcIso(input.workStartUtc);
   const assignee = (input.assignee || '').trim();
   const issueKey =
-    (input.issueKey || '').trim().toUpperCase() ||
+    (input.issueKey || '').trim() ||
     generateIssueKey(project, title, predictionAtUtc);
 
   // 1. Structural categorical weights
@@ -464,17 +517,30 @@ export function estimateWorkStartDuration(input) {
     calendarLogWeight = -0.04;
   }
 
-  // 4. Interaction term for architectural New Features with high severity
+  // 4. Interaction term for architectural features with high priority
   let interactionWeight = 0;
-  if (taskType === 'New Feature' && (priority === 'Critical' || priority === 'Major')) {
+  if (
+    (taskType === 'Feature Development' || taskType === 'Epic') &&
+    (priority === 'High' || priority === 'Highest')
+  ) {
     interactionWeight += 0.18;
   }
   if (longTailTokenHits >= 3) {
     interactionWeight += 0.14;
   }
 
-  // 5. Assignee presence slight triage signal
-  const assigneeWeight = assignee.length > 0 ? -0.02 : 0.04;
+  // 5. Assignee historical speed signal
+  const hasAssigneeAvg =
+    typeof input.assigneeAverageDays === 'number' && !Number.isNaN(input.assigneeAverageDays);
+  const assigneeAverageDays = hasAssigneeAvg ? Math.max(0, input.assigneeAverageDays) : 10.0;
+  const averageSource = input.averageSource || (hasAssigneeAvg && assignee ? 'assignee' : 'dataset');
+  const priorCompletedTasksUsed =
+    typeof input.priorCompletedTasksUsed === 'number' ? input.priorCompletedTasksUsed : 0;
+  const assigneeWeight = hasAssigneeAvg
+    ? Number(((Math.log1p(assigneeAverageDays) - Math.log1p(10.0)) * 0.25).toFixed(2))
+    : assignee.length > 0
+      ? -0.02
+      : 0.04;
 
   // 6. Small deterministic hash residual (±0.03 in log space) for natural precision
   const hashVal = fnv1aHash(`${project}|${taskType}|${priority}|${title.toLowerCase()}|${isTitleOnly}`);
@@ -556,8 +622,17 @@ export function estimateWorkStartDuration(input) {
 
   const featureContributions = [
     {
+      label: 'Assignee History',
+      detail: hasAssigneeAvg
+        ? `${assignee || 'Fallback'} · ${formatDuration(assigneeAverageDays, { short: true })} avg (${priorCompletedTasksUsed} prior tasks, ${averageSource === 'assignee' ? 'assignee history' : 'project fallback'})`
+        : assignee
+          ? `${assignee} · dataset baseline`
+          : 'No assignee · dataset baseline',
+      logDelta: assigneeWeight,
+    },
+    {
       label: 'Task Type & Priority',
-      detail: `${taskType} · ${priority}`,
+      detail: `${taskType} · ${priority} (level ${priorityValue}/5)`,
       logDelta: typePriorityDelta,
     },
     {
@@ -604,8 +679,15 @@ export function estimateWorkStartDuration(input) {
     isTitleOnly,
     taskType,
     priority,
+    priorityValue,
     project,
     assignee,
+    assigneeHistory: {
+      assigneeId: assignee,
+      assigneeAverageDays: Number(assigneeAverageDays.toFixed(2)),
+      averageSource,
+      priorCompletedTasksUsed,
+    },
     predictionAtUtc,
     estimatedDays,
     targetCompletionUtc,
@@ -663,128 +745,93 @@ export function createSeedTasks(referenceNowMs = Date.now()) {
     return d.toISOString();
   };
 
-  // Task 1: Title-only Bug (Oak)
-  const t1Start = offsetIso(1, 10, 20);
+  // Task 1: Title-only Task (Oak)
+  const t1Start = '2024-01-05T09:42:12.290Z';
   const t1Input = {
-    issueKey: 'OAK-10428',
-    title:
-      'SegmentNodeStore checkpoint cleanup skips orphaned tar references under concurrent compaction',
-    description: '', // Verified empty state
-    taskType: 'Bug',
-    priority: 'Major',
+    issueKey: 'OAK-10593',
+    title: 'Upgrade jackson-databind dependency to 2.16.1',
+    description: '',
+    taskType: 'Task',
+    priority: 'Normal',
     project: 'Oak',
     workStartUtc: t1Start,
-    assignee: 'm.chetan',
+    assignee: 'A0044',
+    assigneeAverageDays: 5.13,
+    averageSource: 'assignee',
+    priorCompletedTasksUsed: 157,
   };
   const t1Forecast = estimateWorkStartDuration(t1Input);
-
-  // Task 2: Completed Improvement (Sling) with realistic actual vs. predicted
-  const t2Start = offsetIso(6, 13, 30);
-  const t2Input = {
-    issueKey: 'SLING-12314',
-    title: 'Add cache hit-ratio metric to ResourceResolverFactory JMX MBean',
-    description:
-      'Expose cumulative hit and miss counters for alias resolution cache via existing Sling metrics registry without altering default JMX bean naming.',
-    taskType: 'Improvement',
-    priority: 'Normal',
-    project: 'Sling',
-    workStartUtc: t2Start,
-    assignee: 'r.munteanu',
-  };
-  const t2Forecast = estimateWorkStartDuration(t2Input);
-  const t2Resolved = addUtcDays(t2Start, Number((t2Forecast.estimatedDays + 0.48).toFixed(2)));
-  const t2Reconciled = reconcileTaskOutcome(
+  const t1Reconciled = reconcileTaskOutcome(
     {
-      id: 'seed-sling-12314',
-      ...t2Input,
-      forecast: t2Forecast,
-      status: 'in_progress',
-      createdAtUtc: t2Start,
-    },
-    t2Resolved
-  );
-
-  // Task 3: Long-tail >20-day New Feature (Struts)
-  const t3Start = offsetIso(4, 16, 45);
-  const t3Input = {
-    issueKey: 'WW-5419',
-    title:
-      'Migrate OGNL expression evaluator pipeline and multipart architecture for Jakarta EE 11 namespace compatibility',
-    description:
-      'Full architectural migration across struts2-core, multipart file-upload interceptors, and OGNL reflection bridges to align with Jakarta EE 11 servlet and expression namespaces while preserving backward-compatible plugin extension points.',
-    taskType: 'New Feature',
-    priority: 'Critical',
-    project: 'Struts',
-    workStartUtc: t3Start,
-    assignee: 'l.lenart',
-  };
-  const t3Forecast = estimateWorkStartDuration(t3Input);
-
-  // Task 4: Completed short-horizon Task (Sling)
-  const t4Start = offsetIso(9, 8, 10);
-  const t4Input = {
-    issueKey: 'SLING-12341',
-    title: 'Update Starter POM dependency alignment for Sling Engine 2.15.18',
-    description: '', // Verified empty state
-    taskType: 'Task',
-    priority: 'Minor',
-    project: 'Sling',
-    workStartUtc: t4Start,
-    assignee: 'k.win',
-  };
-  const t4Forecast = estimateWorkStartDuration(t4Input);
-  const t4Resolved = addUtcDays(t4Start, Math.max(0.32, Number((t4Forecast.estimatedDays - 0.14).toFixed(2))));
-  const t4Reconciled = reconcileTaskOutcome(
-    {
-      id: 'seed-sling-12341',
-      ...t4Input,
-      forecast: t4Forecast,
-      status: 'in_progress',
-      createdAtUtc: t4Start,
-    },
-    t4Resolved
-  );
-
-  // Task 5: Blocker Sub-task (Oak)
-  const t5Start = offsetIso(0.4, 14, 0);
-  const t5Input = {
-    issueKey: 'OAK-10451',
-    title: 'Fix flaky DocumentNodeStoreTest lease renewal timeout on CI runners',
-    description:
-      'Intermittent lease failure in DocumentNodeStoreTest when virtualized clock drifts under heavy parallel test load.',
-    taskType: 'Sub-task',
-    priority: 'Blocker',
-    project: 'Oak',
-    workStartUtc: t5Start,
-    assignee: 'j.reutegger',
-  };
-  const t5Forecast = estimateWorkStartDuration(t5Input);
-
-  return [
-    {
-      id: 'seed-oak-10428',
+      id: 'OAK-10593',
       ...t1Input,
+      priorityValue: PRIORITY_VALUES[t1Input.priority],
       forecast: t1Forecast,
       status: 'in_progress',
       createdAtUtc: t1Start,
     },
-    t2Reconciled,
+    '2024-01-05T13:30:26.790Z'
+  );
+
+  // Task 2: Completed Improvement (Struts)
+  const t2Start = '2024-01-24T08:10:51.312Z';
+  const t2Input = {
+    issueKey: 'WW-5388',
+    title: 'Upgrade Commons Fileupload to FileUpload Jakarta Servlet 6',
+    description:
+      'There is a new version of JakartaEE FileUpload commons-fileupload2-jakarta-servlet6 2.0.0-M2.',
+    taskType: 'Improvement',
+    priority: 'Normal',
+    project: 'Struts',
+    workStartUtc: t2Start,
+    assignee: 'A0033',
+    assigneeAverageDays: 2.72,
+    averageSource: 'assignee',
+    priorCompletedTasksUsed: 4,
+  };
+  const t2Forecast = estimateWorkStartDuration(t2Input);
+  const t2Reconciled = reconcileTaskOutcome(
     {
-      id: 'seed-ww-5419',
+      id: 'WW-5388',
+      ...t2Input,
+      priorityValue: PRIORITY_VALUES[t2Input.priority],
+      forecast: t2Forecast,
+      status: 'in_progress',
+      createdAtUtc: t2Start,
+    },
+    '2024-02-01T08:23:40.867Z'
+  );
+
+  // Task 3: GitLab Bug Fix (Highest priority)
+  const t3Start = '2024-02-07T04:01:12.156Z';
+  const t3Input = {
+    issueKey: 'gitlab#440704',
+    title: 'Migrate half-migrated internal events on Frontend',
+    description:
+      'Some events have not been fully migrated to InternalEvents across frontend tracking.',
+    taskType: 'Bug Fix',
+    priority: 'Highest',
+    project: 'GitLab',
+    workStartUtc: t3Start,
+    assignee: 'G0001',
+    assigneeAverageDays: 3.81,
+    averageSource: 'project',
+    priorCompletedTasksUsed: 2,
+  };
+  const t3Forecast = estimateWorkStartDuration(t3Input);
+  const t3Reconciled = reconcileTaskOutcome(
+    {
+      id: 'gitlab#440704',
       ...t3Input,
+      priorityValue: PRIORITY_VALUES[t3Input.priority],
       forecast: t3Forecast,
       status: 'in_progress',
       createdAtUtc: t3Start,
     },
-    t4Reconciled,
-    {
-      id: 'seed-oak-10451',
-      ...t5Input,
-      forecast: t5Forecast,
-      status: 'in_progress',
-      createdAtUtc: t5Start,
-    },
-  ];
+    '2024-02-09T09:54:41.506Z'
+  );
+
+  return [t1Reconciled, t2Reconciled, t3Reconciled];
 }
 
 /**
@@ -809,17 +856,16 @@ export function buildRemoteInferencePayload(input) {
   };
 }
 
-export async function predictWorkStartRemote(input, endpointUrl = '/api/v1/predict_work_start') {
-  // Future integration point: uncomment fetch when Python inference API is deployed.
-  // const response = await fetch(endpointUrl, {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify(buildRemoteInferencePayload(input)),
-  // });
-  // if (!response.ok) throw new Error(`Inference API error: ${response.status}`);
-  // return response.json();
-  void endpointUrl;
-  return estimateWorkStartDuration(input);
+export async function predictWorkStartRemote(input, endpointUrl = '/api/predict') {
+  const response = await fetch(endpointUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (!response.ok) {
+    throw new Error(`Inference API error: ${response.status}`);
+  }
+  return response.json();
 }
 
 export async function predictVerifiedRemote(task, resolvedAtUtc, endpointUrl = '/api/v1/predict_verified') {

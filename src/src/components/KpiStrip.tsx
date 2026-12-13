@@ -1,127 +1,119 @@
 import { RESEARCH_BENCHMARKS, formatDuration, type TrackedTask } from '../estimator.js';
+import type { SummaryResponse } from '../api';
 import { InfoTooltip } from './InfoTooltip';
 
 interface KpiStripProps {
   tasks: TrackedTask[];
+  summary: SummaryResponse | null;
+  loading?: boolean;
 }
 
-export function KpiStrip({ tasks }: KpiStripProps) {
-  const completedTasks = tasks.filter(
-    (t) => t.status === 'completed' && typeof t.absErrorDays === 'number'
-  );
-  const inProgressCount = tasks.length - completedTasks.length;
+export function KpiStrip({ tasks, summary, loading = false }: KpiStripProps) {
+  const fallbackCompleted = tasks.filter((t) => t.status === 'completed').length;
+  const totalTasks = summary ? summary.totalTasks : tasks.length;
+  const completedCount = summary ? summary.completedCount : fallbackCompleted;
+  const inProgressCount = summary ? summary.inProgressCount : tasks.length - fallbackCompleted;
 
-  const avgDifference =
-    completedTasks.length > 0
-      ? completedTasks.reduce((sum, t) => sum + (t.absErrorDays ?? 0), 0) /
-        completedTasks.length
-      : null;
-
-  const avgDirection =
-    completedTasks.length > 0
-      ? completedTasks.reduce((sum, t) => sum + (t.signedErrorDays ?? 0), 0) /
-        completedTasks.length
-      : null;
-
-  const directionSummary =
-    avgDirection === null
-      ? 'Mark a task done to track'
-      : Math.abs(avgDirection) < 0.02
-        ? 'Right on pace'
-        : avgDirection > 0
-          ? `~${formatDuration(avgDirection, { short: true })} slower than estimated`
-          : `~${formatDuration(Math.abs(avgDirection), { short: true })} faster than estimated`;
+  const medianDays = summary ? summary.canonicalMedianDays : RESEARCH_BENCHMARKS.canonicalMedianDays;
+  const p95Days = summary ? summary.canonicalP95Days : RESEARCH_BENCHMARKS.canonicalP95Days;
+  const maeDays = summary ? summary.meanAbsErrorDays : RESEARCH_BENCHMARKS.challengerValMaeDays;
+  const mdaeDays = summary ? summary.medianAbsErrorDays : null;
+  const withinPct = summary ? summary.withinIntervalPct : null;
 
   return (
     <section
       aria-label="Task summary and estimator accuracy"
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
     >
-      {/* KPI 1: Tracked Tasks */}
+      {/* KPI 1: Tracked & Historical Tasks */}
       <div className="bg-white border border-slate-200 border-l-[3px] border-l-teal-600 rounded-lg px-5 py-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-medium text-slate-600">Tracked Tasks</p>
           <InfoTooltip
             label="About Tracked Tasks"
-            content="Tasks saved in your browser right now. The estimator itself was calibrated using 1,473 completed software project tasks."
+            content="Total historical tasks loaded from your dataset CSV plus any newly tracked tasks saved through the API."
             align="right"
           />
         </div>
         <div className="mt-1.5 flex items-baseline gap-2">
           <span className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-            {tasks.length}
+            {loading && !summary ? '…' : totalTasks.toLocaleString()}
           </span>
           <span className="text-xs text-slate-500 tabular-nums">
-            {inProgressCount} open · {completedTasks.length} done
+            {inProgressCount} open · {completedCount.toLocaleString()} done
           </span>
         </div>
         <p className="mt-2 text-xs text-slate-500 tabular-nums">
-          Built from {RESEARCH_BENCHMARKS.canonicalCohortCount.toLocaleString()} past project tasks
+          Across {summary ? summary.projects.length : 7} projects in your dataset
         </p>
       </div>
 
-      {/* KPI 2: Usual Finish Time */}
+      {/* KPI 2: Dataset Median Duration */}
       <div className="bg-white border border-slate-200 border-l-[3px] border-l-teal-600 rounded-lg px-5 py-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-medium text-slate-600">Usual Finish Time</p>
           <InfoTooltip
             label="About Usual Finish Time"
-            content="Half of past tasks finish in under 22.3 hours (under a day), while the slowest 5% stretch past 49 days."
+            content={`Half of completed tasks finish in under ${formatDuration(medianDays)}, while the slowest 5% stretch past ${p95Days.toFixed(0)} days.`}
             align="right"
           />
         </div>
         <div className="mt-1.5 flex items-baseline gap-2">
           <span className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-            {formatDuration(RESEARCH_BENCHMARKS.canonicalMedianDays)}
+            {formatDuration(medianDays)}
           </span>
         </div>
         <p className="mt-2 text-xs text-slate-500 tabular-nums">
-          Half finish within a day · Rare tasks take {RESEARCH_BENCHMARKS.canonicalP95Days.toFixed(0)}+ days
+          Half finish within a day · P95 is {p95Days.toFixed(1)} days
         </p>
       </div>
 
-      {/* KPI 3: Past Accuracy */}
+      {/* KPI 3: Model Accuracy (MAE & MdAE) */}
       <div className="bg-white border border-slate-200 border-l-[3px] border-l-teal-600 rounded-lg px-5 py-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-medium text-slate-600">Past Accuracy</p>
+          <p className="text-xs font-medium text-slate-600">Model Error (MAE)</p>
           <InfoTooltip
-            label="About Past Accuracy"
-            content="Tested on past tasks, estimates were off by 4.6 days on average (pulled up by rare multi-month tasks)—3.8% better than guessing 1 day for every task."
+            label="About Model Error"
+            content="Mean absolute error (MAE) compares predicted vs. actual duration across all completed tasks. Median error (MdAE) shows typical error without multi-month outliers."
             align="right"
           />
         </div>
         <div className="mt-1.5 flex items-baseline gap-2">
           <span className="text-2xl font-bold tracking-tight text-teal-800 tabular-nums">
-            {formatDuration(RESEARCH_BENCHMARKS.challengerValMaeDays, { decimalsForDays: 1 })} off
+            {formatDuration(maeDays, { decimalsForDays: 1 })} off
           </span>
           <span className="text-xs font-medium text-slate-500">avg</span>
         </div>
         <p className="mt-2 text-xs text-teal-700 font-medium tabular-nums">
-          {RESEARCH_BENCHMARKS.challengerSubsetGainPct.toFixed(1)}% better than a 1-day guess
+          {mdaeDays !== null
+            ? `Median error: ${formatDuration(mdaeDays, { short: true })}`
+            : 'Live dataset evaluation'}
         </p>
       </div>
 
-      {/* KPI 4: Your Accuracy */}
+      {/* KPI 4: Interval Coverage */}
       <div className="bg-white border border-slate-200 border-l-[3px] border-l-teal-600 rounded-lg px-5 py-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-medium text-slate-600">Your Accuracy</p>
+          <p className="text-xs font-medium text-slate-600">Within Likely Range</p>
           <InfoTooltip
-            label="About Your Accuracy"
-            content="Live average difference between estimated and actual finish times for tasks you marked done."
+            label="About Within Likely Range"
+            content="Percentage of completed tasks whose actual finish duration fell inside the model's 80% likely range."
             align="right"
           />
         </div>
         <div className="mt-1.5 flex items-baseline gap-2">
           <span className="text-2xl font-bold tracking-tight text-slate-900 tabular-nums">
-            {avgDifference !== null ? `${formatDuration(avgDifference)} off` : '—'}
+            {withinPct !== null ? `${withinPct.toFixed(1)}%` : '—'}
           </span>
-          {avgDifference !== null && (
+          {withinPct !== null && (
             <span className="text-xs text-slate-500 tabular-nums">
-              {completedTasks.length} done
+              of {completedCount.toLocaleString()} done
             </span>
           )}
         </div>
-        <p className="mt-2 text-xs text-slate-500 tabular-nums">{directionSummary}</p>
+        <p className="mt-2 text-xs text-slate-500 tabular-nums">
+          Target coverage: ~80% of tasks
+        </p>
       </div>
     </section>
   );

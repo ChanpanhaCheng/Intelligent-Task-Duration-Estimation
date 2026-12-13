@@ -86,7 +86,7 @@ function getPlainRiskCopy(level: 'nominal' | 'elevated' | 'high') {
   return {
     title: 'Normal Timeline',
     windowLabel: 'Up to 7 days',
-    note: 'This estimate fits a normal short-to-medium turnaround. Keep in mind that 1 in 20 past tasks still take over 49 days.',
+    note: 'This estimate fits a normal short-to-medium turnaround. Keep in mind that 1 in 20 past tasks still take over 48 days.',
   };
 }
 
@@ -238,7 +238,7 @@ export function ForecastCard({
               <h3 className="text-xs font-semibold text-slate-700">Compared to a Normal Task</h3>
               <InfoTooltip
                 label="About the normal task comparison"
-                content="Half of past software tasks finish in under 22.3 hours. This comparison shows how your task's estimate stacks up against that usual pace."
+                content="Half of past software tasks finish in under 22.6 hours. This comparison shows how your task's estimate stacks up against that usual pace."
                 align="left"
               />
             </div>
@@ -285,7 +285,7 @@ export function ForecastCard({
               </h3>
               <InfoTooltip
                 label="About the likely time range"
-                content="Because real tasks vary, 8 out of 10 similar tasks finish somewhere inside this shaded range. The solid dot is the best single estimate, and the dark tick marks the usual 22.3-hour pace."
+                content="Because real tasks vary, 8 out of 10 similar tasks finish somewhere inside this shaded range. The solid dot is the best single estimate, and the dark tick marks the usual 22.6-hour pace."
                 align="left"
               />
             </div>

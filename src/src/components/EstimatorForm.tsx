@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { PlusCircle, RotateCcw, Calculator } from 'lucide-react';
 import {
   PRIORITIES,
   TASK_TYPES,
+  formatDuration,
   formatUtcDateShort,
   formatUtcTimestampAmPm,
   fromUtcDatetimeLocalValue,
+  type AssigneeSummary,
   type TaskPriority,
   type TaskType,
   type WorkStartInput,
@@ -32,6 +34,10 @@ function getNearestHalfHourUtc(isoString: string): string {
 
 interface EstimatorFormProps {
   formValues: WorkStartInput;
+  assignees: AssigneeSummary[];
+  taskTypeOptions?: TaskType[];
+  priorityOptions?: TaskPriority[];
+  isSubmitting?: boolean;
   onChange: (next: WorkStartInput) => void;
   onEstimate: () => void;
   onLogTask: () => void;
@@ -42,6 +48,10 @@ interface EstimatorFormProps {
 
 export function EstimatorForm({
   formValues,
+  assignees,
+  taskTypeOptions,
+  priorityOptions,
+  isSubmitting = false,
   onChange,
   onEstimate,
   onLogTask,
@@ -60,6 +70,17 @@ export function EstimatorForm({
 
   const customDateValue = formatUtcDateShort(formValues.workStartUtc);
   const customTimeValue = getNearestHalfHourUtc(formValues.workStartUtc);
+
+  const availableTaskTypes =
+    taskTypeOptions && taskTypeOptions.length > 0 ? taskTypeOptions : TASK_TYPES;
+  const availablePriorities =
+    priorityOptions && priorityOptions.length > 0 ? priorityOptions : PRIORITIES;
+
+  const matchedAssignee = useMemo(() => {
+    const raw = (formValues.assignee || '').trim().toUpperCase();
+    if (!raw) return null;
+    return assignees.find((a) => a.assigneeId.toUpperCase() === raw) ?? null;
+  }, [assignees, formValues.assignee]);
 
   return (
     <section
@@ -114,7 +135,7 @@ export function EstimatorForm({
           )}
         </div>
 
-        {/* Row 3: Description (Optional) */}
+        {/* Description (Optional) */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label htmlFor="task-description" className="block text-xs font-medium text-slate-700">
@@ -134,7 +155,7 @@ export function EstimatorForm({
           </p>
         </div>
 
-        {/* Row 4: Task Type & Priority */}
+        {/* Task Type & Priority */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="task-type" className="block text-xs font-medium text-slate-700 mb-1.5">
@@ -146,7 +167,7 @@ export function EstimatorForm({
               onChange={(e) => updateField('taskType', e.target.value as TaskType)}
               className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 transition-colors"
             >
-              {TASK_TYPES.map((type) => (
+              {availableTaskTypes.map((type) => (
                 <option key={type} value={type}>
                   {type}
                 </option>
@@ -164,7 +185,7 @@ export function EstimatorForm({
               onChange={(e) => updateField('priority', e.target.value as TaskPriority)}
               className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 transition-colors"
             >
-              {PRIORITIES.map((priority) => (
+              {availablePriorities.map((priority) => (
                 <option key={priority} value={priority}>
                   {priority}
                 </option>
@@ -173,7 +194,7 @@ export function EstimatorForm({
           </div>
         </div>
 
-        {/* Row 5: Start Date & Time Dropdown (AM / PM) */}
+        {/* Start Date & Time Dropdown (AM / PM) */}
         <div>
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <span className="block text-xs font-medium text-slate-700">
@@ -230,7 +251,7 @@ export function EstimatorForm({
           </div>
         </div>
 
-        {/* Row 6: Assignee */}
+        {/* Assignee (with autocomplete from dataset CSV) */}
         <div>
           <label htmlFor="assignee" className="block text-xs font-medium text-slate-700 mb-1.5">
             Assignee
@@ -238,11 +259,27 @@ export function EstimatorForm({
           <input
             id="assignee"
             type="text"
+            list="assignee-options"
             value={formValues.assignee ?? ''}
             onChange={(e) => updateField('assignee', e.target.value)}
-            placeholder="e.g., a.patel"
+            placeholder="e.g., A0044 or G0001"
             className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 transition-colors"
           />
+          <datalist id="assignee-options">
+            {assignees.map((item) => (
+              <option key={item.assigneeId} value={item.assigneeId}>
+                {item.assigneeId} — {formatDuration(item.assigneeAverageDays, { short: true })} avg (
+                {item.priorCompletedTasksUsed} prior tasks)
+              </option>
+            ))}
+          </datalist>
+          {matchedAssignee && (
+            <p className="mt-1.5 text-xs text-teal-800 tabular-nums">
+              History: {formatDuration(matchedAssignee.assigneeAverageDays, { short: true })} avg ·{' '}
+              {matchedAssignee.priorCompletedTasksUsed} prior tasks (
+              {matchedAssignee.averageSource === 'assignee' ? 'assignee history' : 'project fallback'})
+            </p>
+          )}
         </div>
 
         {/* Inline confirmation notice */}
@@ -260,16 +297,18 @@ export function EstimatorForm({
         <div className="mt-auto pt-2 flex flex-col gap-2.5">
           <button
             type="submit"
-            className="w-full h-11 px-4 rounded-lg bg-teal-600 hover:bg-teal-800 active:bg-teal-900 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 whitespace-nowrap"
+            disabled={isSubmitting}
+            className="w-full h-11 px-4 rounded-lg bg-teal-600 hover:bg-teal-800 active:bg-teal-900 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <Calculator className="w-4 h-4" aria-hidden="true" />
-            Estimate Time Needed
+            {isSubmitting ? 'Calculating...' : 'Estimate Time Needed'}
           </button>
 
           <button
             type="button"
+            disabled={isSubmitting}
             onClick={onLogTask}
-            className="w-full h-10 px-4 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-600/40 hover:border-teal-600 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 whitespace-nowrap"
+            className="w-full h-10 px-4 rounded-lg bg-white hover:bg-teal-50 disabled:opacity-60 text-teal-800 border border-teal-600/40 hover:border-teal-600 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <PlusCircle className="w-4 h-4" aria-hidden="true" />
             Save &amp; Track Task

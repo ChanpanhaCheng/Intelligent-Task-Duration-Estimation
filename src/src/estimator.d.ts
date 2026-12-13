@@ -1,14 +1,37 @@
 export type TaskType =
   | 'Task'
-  | 'Bug'
+  | 'Bug Fix'
   | 'Improvement'
-  | 'New Feature'
+  | 'Technical task'
   | 'Sub-task'
-  | 'Maintenance';
+  | 'Feature Development'
+  | 'Test'
+  | 'Dependency'
+  | 'Story'
+  | 'Documentation'
+  | 'Epic'
+  | 'Wish'
+  | 'Dependency upgrade';
 
-export type TaskPriority = 'Normal' | 'Major' | 'Minor' | 'Critical' | 'Blocker';
+export type TaskPriority = 'Lowest' | 'Low' | 'Normal' | 'High' | 'Highest';
 
-export type ProjectName = 'Oak' | 'Sling' | 'Struts' | 'OFBiz' | 'MyFaces' | 'Tapestry';
+export type ProjectName =
+  | 'Oak'
+  | 'Sling'
+  | 'Struts'
+  | 'OFBiz'
+  | 'MyFaces'
+  | 'Tapestry'
+  | 'GitLab';
+
+export type AverageSource = 'assignee' | 'project' | 'dataset';
+
+export interface AssigneeSummary {
+  assigneeId: string;
+  assigneeAverageDays: number;
+  averageSource: AverageSource;
+  priorCompletedTasksUsed: number;
+}
 
 export interface WorkStartInput {
   issueKey?: string;
@@ -19,6 +42,9 @@ export interface WorkStartInput {
   project: ProjectName;
   workStartUtc: string;
   assignee?: string;
+  assigneeAverageDays?: number;
+  averageSource?: AverageSource;
+  priorCompletedTasksUsed?: number;
 }
 
 export interface FeatureContribution {
@@ -43,8 +69,10 @@ export interface DurationForecast {
   isTitleOnly: boolean;
   taskType: TaskType;
   priority: TaskPriority;
+  priorityValue?: number;
   project: ProjectName;
   assignee: string;
+  assigneeHistory?: AssigneeSummary;
   predictionAtUtc: string;
   estimatedDays: number;
   targetCompletionUtc: string;
@@ -73,9 +101,14 @@ export interface TrackedTask {
   description: string;
   taskType: TaskType;
   priority: TaskPriority;
+  priorityValue?: number;
   project: ProjectName;
   workStartUtc: string;
   assignee: string;
+  assigneeAverageDays?: number;
+  averageSource?: AverageSource;
+  priorCompletedTasksUsed?: number;
+  resolution?: string;
   forecast: DurationForecast;
   status: 'in_progress' | 'completed';
   createdAtUtc: string;
@@ -83,6 +116,7 @@ export interface TrackedTask {
   actualDays?: number;
   signedErrorDays?: number;
   absErrorDays?: number;
+  isHistorical?: boolean;
 }
 
 export const MS_PER_DAY: number;
@@ -101,12 +135,17 @@ export const RESEARCH_BENCHMARKS: Readonly<{
 
 export const TASK_TYPES: TaskType[];
 export const PRIORITIES: TaskPriority[];
+export const PRIORITY_VALUES: Readonly<Record<TaskPriority, number>>;
 export const PROJECTS: ProjectName[];
 export const PROJECT_KEY_PREFIX: Readonly<Record<ProjectName, string>>;
 
+export function normalizeTaskType(raw?: string): TaskType;
+export function normalizePriority(raw?: string): TaskPriority;
+export function deriveProjectFromIssueKey(issueKey?: string, fallback?: ProjectName): ProjectName;
 export function normalizeUtcIso(input?: string): string;
 export function computeElapsedUtcDays(startedAtUtc: string, resolvedAtUtc: string): number;
 export function addUtcDays(startedAtUtc: string, days: number): string;
+
 export interface DurationFormatOptions {
   short?: boolean;
   decimalsForDays?: number;

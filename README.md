@@ -96,13 +96,54 @@ Possible extensions include calibrated prediction ranges, historical accuracy re
 
 Incomplete or inconsistent timestamps and limited history can make labels and estimates unreliable. Task complexity, interruptions, scope changes, and differences between teams and developers may be poorly represented in issue records. A model trained on one team's workflow may have larger errors for another team, a new assignee, or an unusual task. Estimates should support planning discussions alongside team judgment.
 
-## Getting Started
+## Getting Started (Running the Application)
 
-The repository includes a runnable React/Vite dashboard demo. It uses browser-local storage for the fictional task records, so saved estimates remain after a refresh in the same browser.
+The application has two parts that must run at the same time in **two separate terminals**:
+1. **Backend API** (`api/main.py` — FastAPI on port `8000`, loads `machine-learning/dataset.csv`)
+2. **Frontend UI** (`src/` — React + TypeScript + Vite on port `3000`, proxies `/api` to port `8000`)
 
-```bash
-npm install
+### Prerequisites
+- **Python 3.10+** (e.g., Python 3.11)
+- **Node.js 18+** and `npm`
+
+---
+
+### Step 1 — Start the Backend API (Terminal 1)
+
+From the **repository root** (`Intelligent-Task-Duration-Estimation/`):
+
+1. *(First time only)* Install Python dependencies:
+
+   py -3.11 -m pip install -r api/requirements.txt
+  
+
+2. Start the FastAPI server on port `8000`:
+  
+   py -3.11 -m uvicorn api.main:app --reload --port 8000
+  
+
+### Step 2 — Start the Frontend UI (Terminal 2)
+
+Open a **second terminal** and run:
+
+```powershell
+cd src
+npm install --legacy-peer-deps
 npm run dev
 ```
 
-Open the local address printed by Vite (normally `http://localhost:5173`). Use the dashboard flow: create an estimate, save it, then record its completion from Task History. The Overview's **Dataset quality snapshot** reflects the local CSV audit: 1,193 source records, 2 blank `Labels` values, and an optional clean 1,191-record view when those rows are excluded.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+### Backend API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check (`csvRows`, `modelLoaded`) |
+| `GET` | `/api/summary` | KPI summary metrics across CSV + tracked tasks |
+| `GET` | `/api/assignees` | List of 63 assignees with latest rolling average |
+| `GET` | `/api/assignees/{id}` | Lookup single assignee (with project/dataset fallback) |
+| `POST` | `/api/predict` | Run duration forecast + key factor contributions |
+| `GET` | `/api/tasks` | Paginated, searchable, filterable task history |
+| `POST` | `/api/tasks` | Create & save a new `in_progress` tracked task |
+| `PATCH` | `/api/tasks/{id}/complete` | One-click **Mark Done** and compute actual error |
