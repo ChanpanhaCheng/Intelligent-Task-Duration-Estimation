@@ -1,0 +1,8 @@
+{
+  "name": "Intelligent Task Duration Estimation",
+  "description": "Research-grounded work-start task duration estimation dashboard comparing canonical training median benchmarks against an A3 TF-IDF Ridge challenger with 80% prediction intervals and UTC outcome reconciliation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
