@@ -1,0 +1,14 @@
+comparison,reference,candidate,mean_cv_gain_days,cv_fold_wins,validation_gain_days,cv_retention_screen
+Add MiniLM to TF-IDF,PD-NLP-lexical,PD-NLP-unweighted,-0.016555826980989074,0,0.018547429997397558,False
+Add TF-IDF to MiniLM,PD-NLP-semantic,PD-NLP-unweighted,0.032189707049340655,4,0.05276992081225629,True
+Reuse E6 description weight,PD-NLP-unweighted,PD-E2,0.01623065420997616,5,0.017631843638858058,True
+Add existing structured,PD-E2,PD-NLP-structured,0.0017503761867269318,2,0.02104662685005998,False
+Add age,PD-E2,PD-ablate-age,-0.012757219318397083,0,0.0024202270635580447,False
+Add developer_history,PD-E2,PD-ablate-developer_history,0.008543722620229132,2,-0.014428494456833363,False
+Add project_history,PD-E2,PD-ablate-project_history,-0.008425713735809737,2,0.016849874965826572,False
+Add complexity,PD-E2,PD-ablate-complexity,-0.05441544059107226,1,-0.008774727544381022,False
+Add structured and recovered features,PD-E2,PD-E4,-0.0035946624035306128,2,0.015386196621405723,False
+Isolate structured in E4,PD-E4-drop-structured,PD-E4,0.004559749403008695,2,0.020163151482251784,False
+Isolate age in E4,PD-E4-drop-age,PD-E4,-0.013209693345927854,0,8.782745235347278e-05,False
+Isolate developer_history in E4,PD-E4-drop-developer_history,PD-E4,0.015781007957870054,2,-0.02215293415718289,False
+Isolate project_history in E4,PD-E4-drop-project_history,PD-E4,-0.006881579302625518,2,0.00976101004019192,False

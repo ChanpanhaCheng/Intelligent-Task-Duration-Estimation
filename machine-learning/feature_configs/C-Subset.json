@@ -1,0 +1,22 @@
+{
+  "id": "C-Subset",
+  "name": "Verified Jira retrospective development subset",
+  "role": "retrospective_verified_subset",
+  "source": "Phase 2 and Phase 3 reviewed Jira work-start evidence",
+  "snapshot_fields": ["title", "Description", "task_type", "Priority"],
+  "numeric": ["start_day_of_week", "start_month", "is_weekend", "description_missing", "description_length"],
+  "categorical": ["task_type_standard", "priority_standard"],
+  "text": "combined_text",
+  "assignee_history": false,
+  "coverage_policy": "Jira mature development issues with all four fields verified, including verified blank descriptions.",
+  "dataset_sha256": "4a2229afe70675746c5872460473ba3416a332a68d162520f4fc21293f1d9898",
+  "manifest_sha256": "c1c8cfcd218bd31d4722192a3b92d9a2ca16cb24510a4c818a2508b70704af1b",
+  "partition_sizes": {"train": 980, "val": 205},
+  "fold_sizes": [[146, 157], [302, 167], [470, 156], [624, 173], [798, 171]],
+  "reviewed_archives": {
+    "machine-learning/recovery_evidence/jira-development-work-start.json": "22b294c73f4ba0ab171def0e07d960b29cc8f4097b2913b27a6d1da518fd1d61",
+    "artifacts/phase3-recovery/jira-pilot/jira-phase3-candidate.json": "9753928ddeb3af7b9aa31a3a6c9eed735290f2e8b105e0cf98e8e6d5ce9ec265",
+    "artifacts/phase3-recovery/jira-retry/jira-phase3-candidate.json": "167b273f3de8140fe1f9475ab31c4733518959c52a23965897690ccc8945bb87",
+    "artifacts/phase3-recovery/jira-expanded/jira-phase3-candidate.json": "828b5c1a6bc09c51ee5ea4734443828cc16d6e012014c518af2b360b9efa1bb4"
+  }
+}

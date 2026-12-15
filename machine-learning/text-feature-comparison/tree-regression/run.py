@@ -140,6 +140,9 @@ def permutation_importance(model, matrix, actual, groups, repeats=30):
 
 
 def run(args):
+    from cohorts import archive_legacy_workflow
+
+    archive_legacy_workflow()
     partitions, completions, report = prepare_partitions(DATASET)
     records = reference_scores(report, partitions)
     targets = {split: rows[TARGET].to_numpy() for split, rows in partitions.items()}

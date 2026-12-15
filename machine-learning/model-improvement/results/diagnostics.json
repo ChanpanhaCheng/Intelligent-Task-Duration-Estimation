@@ -1,0 +1,17 @@
+{
+  "method": "Paired bootstrap of whole calendar weeks, 5,000 replicates; descriptive on the reused period",
+  "weeks": 21,
+  "mae_difference_days": 0.0916378783416459,
+  "bootstrap_95pct_interval_days": [
+    -0.17689991978631392,
+    0.31775433475272824
+  ],
+  "underprediction_days_above_refit_p90": 40.33315937955002,
+  "failed_candidate_windows": 0,
+  "learned_test": {
+    "mae_days": 5.7710348219506695,
+    "rmse_days": 13.260108828705402,
+    "r2": -0.1328904152494388,
+    "improvement_pct": -1.6135142384221979
+  }
+}

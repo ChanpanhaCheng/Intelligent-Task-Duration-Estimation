@@ -141,7 +141,7 @@ class FeaturePreprocessor(TransformerMixin, BaseEstimator):
         if not hasattr(self, "_model"):
             from sentence_transformers import SentenceTransformer
 
-            config = self.embedding_config_
+            config = self.embedding_config
             model = SentenceTransformer(
                 config["model_id"],
                 revision=config["revision"],
@@ -179,7 +179,7 @@ class FeaturePreprocessor(TransformerMixin, BaseEstimator):
         return Path(cache_dir) / f"{digest}.npz"
 
     def _encode(self, texts, cache_dir):
-        config = self.embedding_config_
+        config = self.embedding_config
         dimension = config["embedding_dimension"]
         if not texts:
             return np.empty((0, dimension), dtype=np.float32), np.zeros(0, dtype=np.int64)
@@ -228,6 +228,10 @@ class FeaturePreprocessor(TransformerMixin, BaseEstimator):
                 finally:
                     temporary_path.unlink(missing_ok=True)
         return embeddings, token_counts
+
+    def encode_texts(self, texts):
+        """Return frozen row-wise vectors and token counts without fitting tabular features."""
+        return self._encode(texts, cache_dir=None)
 
     def transform(self, X, cache_dir=None):
         check_is_fitted(self, "tabular_")

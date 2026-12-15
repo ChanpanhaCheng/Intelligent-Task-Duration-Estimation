@@ -1,0 +1,471 @@
+{
+  "schema": "gitlab-public-work-start-candidates-v1",
+  "source_api": "https://gitlab.com/api/graphql",
+  "project": "gitlab-org/gitlab",
+  "captured_at_utc": "2026-12-12T09:41:22.549709+00:00",
+  "dataset_sha256": "4a2229afe70675746c5872460473ba3416a332a68d162520f4fc21293f1d9898",
+  "workflow_transition_label": "workflow::in dev",
+  "workflow_transition_label_id": "2526320",
+  "evidence_status": "source audit only, requires exact work-start and field provenance review",
+  "unverified_fields": {
+    "task_type": "Historical label semantics and collector mapping require review.",
+    "Priority": "Historical label semantics and collector mapping require review.",
+    "assignee_id": "Public assignment activity lacks a reviewed initial state and identity mapping."
+  },
+  "issues": [
+    {
+      "issue_key": "GITLAB#440704",
+      "work_item_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/440704",
+      "tracker_work_item_id": "gid://gitlab/WorkItem/141849320",
+      "source_created_at": "2024-02-06T19:06:36Z",
+      "export_created_at": "2024-02-06T19:06:36+00:00",
+      "export_work_start": "2024-02-07T04:01:12.156000+00:00",
+      "source_timestamp_precision": "seconds",
+      "first_visible_workflow_in_dev_add": {
+        "note_id": "gid://gitlab/LabelNote/d14bad384b41ecdddf496845abcbb0d24023efae",
+        "at": "2024-02-07T04:01:12Z"
+      },
+      "first_visible_workflow_add_matches_export_second": true,
+      "first_visible_workflow_add_exact_timestamp_equal": false,
+      "public_activity_pages": 1,
+      "public_system_activity_notes": 18,
+      "public_actions": {
+        "assignee": 1,
+        "closed": 1,
+        "cross_reference": 2,
+        "description": 1,
+        "label": 9,
+        "milestone": 2,
+        "relate": 1,
+        "weight": 1
+      },
+      "public_label_notes_before_or_at_start_second": [
+        {
+          "note_id": "gid://gitlab/LabelNote/23efb3255d4ab6fecefa936a46e75c1e2116b35f",
+          "at": "2024-02-06T19:06:37Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3338745",
+              "rendered_label_name": "group::analytics instrumentation"
+            },
+            {
+              "action": "added",
+              "label_id": "3857370",
+              "rendered_label_name": "priority::1"
+            },
+            {
+              "action": "added",
+              "label_id": "3713901",
+              "rendered_label_name": "severity::3"
+            },
+            {
+              "action": "added",
+              "label_id": "2278648",
+              "rendered_label_name": "type::bug"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/a9af5207f8f8bffe340c565c9e01845773eaded9",
+          "at": "2024-02-06T19:06:38Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3103458",
+              "rendered_label_name": "devops::monitor [DEPRECATED]"
+            },
+            {
+              "action": "added",
+              "label_id": "25268216",
+              "rendered_label_name": "section::analytics"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/578089d795567c8988e7ab3f0055fe821b6f0b99",
+          "at": "2024-02-06T19:07:40Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3412464",
+              "rendered_label_name": "frontend"
+            },
+            {
+              "action": "removed",
+              "label_id": "3103458",
+              "rendered_label_name": "devops::monitor [DEPRECATED]"
+            },
+            {
+              "action": "removed",
+              "label_id": "25268216",
+              "rendered_label_name": "section::analytics"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/2362429514015b8fcd49fbfc46dfcac3a2e44939",
+          "at": "2024-02-06T19:07:41Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3103458",
+              "rendered_label_name": "devops::monitor [DEPRECATED]"
+            },
+            {
+              "action": "added",
+              "label_id": "25268216",
+              "rendered_label_name": "section::analytics"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/3442b24642ac636bc9492c06d98a7b2a231f1eac",
+          "at": "2024-02-06T19:10:11Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "9397165",
+              "rendered_label_name": "workflow::ready for development"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/d14bad384b41ecdddf496845abcbb0d24023efae",
+          "at": "2024-02-07T04:01:12Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "2526320",
+              "rendered_label_name": "workflow::in dev"
+            },
+            {
+              "action": "removed",
+              "label_id": "9397165",
+              "rendered_label_name": "workflow::ready for development"
+            }
+          ]
+        }
+      ],
+      "public_assignment_notes": [
+        {
+          "note_id": "gid://gitlab/Note/1761531045",
+          "at": "2024-02-07T04:01:02Z"
+        }
+      ],
+      "title_matches_raw_export": true,
+      "title_sha256": "93e2680f115090e620bbb625ff6ff0c2059ca0bacc279056bc4f3a28a1fe32db",
+      "description_matches_raw_export": true,
+      "description_sha256": "9d43857733a46767075830162646b155a4da12101f3872d89eadc99f7ae961e0",
+      "description_snapshot_is_blank": false,
+      "description_edited": true,
+      "description_last_edited_at": "2024-02-06T19:07:19Z",
+      "description_notes": [
+        {
+          "note_id": "gid://gitlab/Note/1761116050",
+          "at": "2024-02-06T19:07:20Z",
+          "diff_available": true,
+          "version": {
+            "id": "gid://gitlab/DescriptionVersion/103131355",
+            "deleted": false
+          }
+        }
+      ],
+      "candidate_fields": {
+        "title": true,
+        "Description": true,
+        "task_type": false,
+        "Priority": false,
+        "assignee_id": false
+      }
+    },
+    {
+      "issue_key": "GITLAB#440693",
+      "work_item_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/440693",
+      "tracker_work_item_id": "gid://gitlab/WorkItem/141843691",
+      "source_created_at": "2024-02-06T17:24:00Z",
+      "export_created_at": "2024-02-06T17:24:00+00:00",
+      "export_work_start": "2024-02-09T15:46:12.765000+00:00",
+      "source_timestamp_precision": "seconds",
+      "first_visible_workflow_in_dev_add": {
+        "note_id": "gid://gitlab/LabelNote/fc35eafe9caa302fdf1e28760c511a0233ab6aa8",
+        "at": "2024-02-09T15:46:12Z"
+      },
+      "first_visible_workflow_add_matches_export_second": true,
+      "first_visible_workflow_add_exact_timestamp_equal": false,
+      "public_activity_pages": 1,
+      "public_system_activity_notes": 14,
+      "public_actions": {
+        "assignee": 1,
+        "closed": 1,
+        "cross_reference": 3,
+        "description": 1,
+        "label": 7,
+        "milestone": 1
+      },
+      "public_label_notes_before_or_at_start_second": [
+        {
+          "note_id": "gid://gitlab/LabelNote/a1b0c0602de4893a109852ed7eee8ce55a7791b3",
+          "at": "2024-02-06T17:24:00Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "2278648",
+              "rendered_label_name": "type::bug"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/45c19f9e2a8577952e095e5a110e24a5d341c5d7",
+          "at": "2024-02-06T17:24:18Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "10690700",
+              "rendered_label_name": "group::portfolio planning"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/12693223797c038757bcf0772107877912d5bf13",
+          "at": "2024-02-06T17:24:19Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3103451",
+              "rendered_label_name": "devops::plan"
+            },
+            {
+              "action": "added",
+              "label_id": "14918378",
+              "rendered_label_name": "section::dev"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/02589f30acfb82c0582590022d2c71962cdf401e",
+          "at": "2024-02-06T17:53:40Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3412464",
+              "rendered_label_name": "frontend"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/a02a628ab0520843d52f7153df13f4dc4e30f834",
+          "at": "2024-02-08T01:07:20Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "11219129",
+              "rendered_label_name": "Unplanned"
+            },
+            {
+              "action": "added",
+              "label_id": "3857529",
+              "rendered_label_name": "priority::3"
+            },
+            {
+              "action": "added",
+              "label_id": "3713900",
+              "rendered_label_name": "severity::4"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/fc35eafe9caa302fdf1e28760c511a0233ab6aa8",
+          "at": "2024-02-09T15:46:12Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "2526320",
+              "rendered_label_name": "workflow::in dev"
+            }
+          ]
+        }
+      ],
+      "public_assignment_notes": [
+        {
+          "note_id": "gid://gitlab/Note/1761546926",
+          "at": "2024-02-07T04:35:05Z"
+        }
+      ],
+      "title_matches_raw_export": true,
+      "title_sha256": "1291f761a0e5f2dcf145da3a494322c334a63a0a5768909dd019dbe22a2033a3",
+      "description_matches_raw_export": true,
+      "description_sha256": "2007f0a590c729d52ccfdaa7199fbfc0929e051e1dcb432c1440e53f5b7c2d51",
+      "description_snapshot_is_blank": false,
+      "description_edited": true,
+      "description_last_edited_at": "2024-02-06T17:25:38Z",
+      "description_notes": [
+        {
+          "note_id": "gid://gitlab/Note/1760981411",
+          "at": "2024-02-06T17:25:40Z",
+          "diff_available": true,
+          "version": {
+            "id": "gid://gitlab/DescriptionVersion/103121659",
+            "deleted": false
+          }
+        }
+      ],
+      "candidate_fields": {
+        "title": true,
+        "Description": true,
+        "task_type": false,
+        "Priority": false,
+        "assignee_id": false
+      }
+    },
+    {
+      "issue_key": "GITLAB#440561",
+      "work_item_url": "https://gitlab.com/gitlab-org/gitlab/-/work_items/440561",
+      "tracker_work_item_id": "gid://gitlab/WorkItem/141817069",
+      "source_created_at": "2024-02-06T08:19:11Z",
+      "export_created_at": "2024-02-06T08:19:11+00:00",
+      "export_work_start": "2024-02-21T12:59:08.980000+00:00",
+      "source_timestamp_precision": "seconds",
+      "first_visible_workflow_in_dev_add": {
+        "note_id": "gid://gitlab/LabelNote/7c4757c8811dd53fc6fda9edcd3df1fda9de51af",
+        "at": "2024-02-21T12:59:08Z"
+      },
+      "first_visible_workflow_add_matches_export_second": true,
+      "first_visible_workflow_add_exact_timestamp_equal": false,
+      "public_activity_pages": 1,
+      "public_system_activity_notes": 17,
+      "public_actions": {
+        "assignee": 1,
+        "closed": 1,
+        "cross_reference": 5,
+        "health_status": 1,
+        "label": 7,
+        "milestone": 1,
+        "weight": 1
+      },
+      "public_label_notes_before_or_at_start_second": [
+        {
+          "note_id": "gid://gitlab/LabelNote/a9d0e6ab3834181343a87ebd3b224eec0785ead4",
+          "at": "2024-02-06T08:19:12Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "26414310",
+              "rendered_label_name": "bug::ux"
+            },
+            {
+              "action": "added",
+              "label_id": "3412464",
+              "rendered_label_name": "frontend"
+            },
+            {
+              "action": "added",
+              "label_id": "16934793",
+              "rendered_label_name": "group::code review"
+            },
+            {
+              "action": "added",
+              "label_id": "2658854",
+              "rendered_label_name": "merge requests"
+            },
+            {
+              "action": "added",
+              "label_id": "3857529",
+              "rendered_label_name": "priority::3"
+            },
+            {
+              "action": "added",
+              "label_id": "3713901",
+              "rendered_label_name": "severity::3"
+            },
+            {
+              "action": "added",
+              "label_id": "2278648",
+              "rendered_label_name": "type::bug"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/80fa83dbc949264192f52f7f8d63b566a0d806ed",
+          "at": "2024-02-06T08:19:14Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "3103452",
+              "rendered_label_name": "devops::create"
+            },
+            {
+              "action": "added",
+              "label_id": "14918378",
+              "rendered_label_name": "section::dev"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/b43d920fade4828b15170e01015393f16b773bcb",
+          "at": "2024-02-09T17:02:45Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "992791",
+              "rendered_label_name": "Deliverable"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/3919b5b0b458c1bbe08f21a734a18ccc735c4017",
+          "at": "2024-02-12T21:06:30Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "10954568",
+              "rendered_label_name": "Technical Writing"
+            },
+            {
+              "action": "added",
+              "label_id": "2278655",
+              "rendered_label_name": "documentation"
+            },
+            {
+              "action": "added",
+              "label_id": "18798869",
+              "rendered_label_name": "tw::triaged"
+            }
+          ]
+        },
+        {
+          "note_id": "gid://gitlab/LabelNote/7c4757c8811dd53fc6fda9edcd3df1fda9de51af",
+          "at": "2024-02-21T12:59:08Z",
+          "changes": [
+            {
+              "action": "added",
+              "label_id": "2526320",
+              "rendered_label_name": "workflow::in dev"
+            }
+          ]
+        }
+      ],
+      "public_assignment_notes": [
+        {
+          "note_id": "gid://gitlab/Note/1769816720",
+          "at": "2024-02-12T22:40:21Z"
+        }
+      ],
+      "title_matches_raw_export": true,
+      "title_sha256": "97d7dfdef1c4991ed3eeb27a3e31d24f1edbac317c0cdf81963af5ceca9e1b78",
+      "description_matches_raw_export": true,
+      "description_sha256": "6bcb3fc71f086c0e614833baf182e5fa3243b70248711255cfe2bc468f1de049",
+      "description_snapshot_is_blank": false,
+      "description_edited": false,
+      "description_last_edited_at": null,
+      "description_notes": [],
+      "candidate_fields": {
+        "title": true,
+        "Description": true,
+        "task_type": false,
+        "Priority": false,
+        "assignee_id": false
+      }
+    }
+  ]
+}

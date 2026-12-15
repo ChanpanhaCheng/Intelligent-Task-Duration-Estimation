@@ -1,0 +1,52 @@
+{
+  "schema": "jira-work-start-source-projection-v1",
+  "source_url": "https://issues.apache.org/jira/rest/api/2/issue/OAK-10593?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+  "history_ui": "https://issues.apache.org/jira/browse/OAK-10593?page=com.atlassian.jira.plugin.system.issuetabpanels:changehistory-tabpanel",
+  "captured_at": "2026-12-12T09:26:12.681Z",
+  "tracker_issue_id": "13563689",
+  "issue_key": "OAK-10593",
+  "project_id": "apache_jackrabbit_oak",
+  "snapshot": {
+    "created_at": "2024-01-05T09:42:01.477Z",
+    "summary": "Upgrade jackson-databind dependency to 2.16.1",
+    "description": null,
+    "issuetype": {
+      "id": "3",
+      "name": "Task"
+    },
+    "priority": {
+      "id": "3",
+      "name": "Major"
+    },
+    "assignee_pseudonym": "jira-sha256:1ea16cdc70b6f136f585552cb95ef419d3d21847fd3e71ffe4797cdcdfe306f8"
+  },
+  "first_work_start": {
+    "event_id": "21769933",
+    "at": "2024-01-05T09:42:12.290Z",
+    "field": "status",
+    "from": "1",
+    "fromString": "Open",
+    "to": "3",
+    "toString": "In Progress"
+  },
+  "changelog": {
+    "start_at": 0,
+    "max_results": 13,
+    "reported_group_count": 13,
+    "returned_group_count": 13,
+    "scope": [
+      "summary",
+      "description",
+      "issuetype",
+      "issue type",
+      "priority",
+      "assignee"
+    ],
+    "field_changes": []
+  },
+  "export_alignment": {
+    "created_at": "2024-01-05T09:42:01Z",
+    "source_created_utc_floor_seconds_matches_export": true,
+    "work_start_exact_match": true
+  }
+}

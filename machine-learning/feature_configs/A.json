@@ -1,0 +1,11 @@
+{
+  "id": "A",
+  "name": "Verified features only",
+  "role": "eligible_development",
+  "source": "recorded UTC work start",
+  "snapshot_fields": [],
+  "numeric": ["start_day_of_week", "start_month", "is_weekend"],
+  "categorical": [],
+  "text": null,
+  "assignee_history": false
+}

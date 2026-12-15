@@ -1,0 +1,13 @@
+{
+  "sha256": "6636c38be7f76f65f3cab2492699dbf1457b17b0b5e3f09f136e4d5279c45a7e",
+  "saved_models": [
+    "E0",
+    "E1",
+    "E2",
+    "E6",
+    "Q1"
+  ],
+  "verified_title_only_requests": 2,
+  "verified_with_description_requests": 2,
+  "prediction_tolerance_days": 2e-05
+}

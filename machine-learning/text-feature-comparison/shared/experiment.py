@@ -118,6 +118,9 @@ def train(dataset, results, hybrid, model_cache, offline):
 
 
 def evaluate(dataset, results, hybrid, model_cache, offline):
+    from cohorts import archive_legacy_workflow
+
+    archive_legacy_workflow()
     from shared.plots import prediction_plots
 
     bundle = joblib.load(results / "model.joblib")

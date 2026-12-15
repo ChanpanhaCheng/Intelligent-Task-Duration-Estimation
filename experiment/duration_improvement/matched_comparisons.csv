@@ -1,0 +1,96 @@
+comparison,change,reference,candidate,cv_gain_days,validation_gain_days
+Training IQR,E10 Text counts + TF-IDF | all | log1p,E10 Text counts + TF-IDF | all | log1p,E10 Text counts + TF-IDF | iqr | log1p,-0.017586382975210313,-0.03108040178371141
+Training IQR,E12H Text + similarity | all | raw,E12H Text + similarity | all | raw,E12H Text + similarity | iqr | raw,-0.0054853726292929395,-0.03286085860362409
+Training IQR,E12 History + text + similarity | all | log1p,E12 History + text + similarity | all | log1p,E12 History + text + similarity | iqr | log1p,-0.02505443250799022,-0.04830689746592398
+Training IQR,E10 Text counts + TF-IDF | all | raw,E10 Text counts + TF-IDF | all | raw,E10 Text counts + TF-IDF | iqr | raw,0.00017240547411567775,-0.022049296221847037
+Training IQR,E12 History + text + similarity | all | raw,E12 History + text + similarity | all | raw,E12 History + text + similarity | iqr | raw,-0.01423099191918542,-0.04100870373170462
+Training IQR,E12S History + text | all | raw,E12S History + text | all | raw,E12S History + text | iqr | raw,-0.004054156625285188,-0.029543167011961913
+Training IQR,E10 Text counts + MiniLM | all | raw,E10 Text counts + MiniLM | all | raw,E10 Text counts + MiniLM | iqr | raw,-0.02037196445321765,-0.033524665029604606
+Training IQR,E10C Text counts and missingness | all | raw,E10C Text counts and missingness | all | raw,E10C Text counts and missingness | iqr | raw,-0.014768547709778979,0.012172003976035128
+Training IQR,E9 Category + assignee history | all | raw,E9 Category + assignee history | all | raw,E9 Category + assignee history | iqr | raw,-0.013832460397181556,-0.010166711292371566
+Training IQR,E5 Quantile title alpha=0.01 | all | log1p,E5 Quantile title alpha=0.01 | all | log1p,E5 Quantile title alpha=0.01 | iqr | log1p,-0.051937093396595024,-0.03990020404878081
+Training IQR,E5 Quantile title alpha=0.01 | all | raw,E5 Quantile title alpha=0.01 | all | raw,E5 Quantile title alpha=0.01 | iqr | raw,-0.05176744381039278,-0.03990020404878081
+Training IQR,E5 Quantile both alpha=0.01 | all | raw,E5 Quantile both alpha=0.01 | all | raw,E5 Quantile both alpha=0.01 | iqr | raw,-0.05091426929075116,-0.03990020404878081
+Training IQR,E11S Similarity | all | raw,E11S Similarity | all | raw,E11S Similarity | iqr | raw,0.010830530367052837,-0.08103603510298552
+Training IQR,E0 Global median | all | raw,E0 Global median | all | raw,E0 Global median | iqr | raw,-0.0501209302910981,-0.04027364453658677
+Training IQR,E10 Text counts + hybrid | all | raw,E10 Text counts + hybrid | all | raw,E10 Text counts + hybrid | iqr | raw,0.034630671476385544,-0.045561244926434874
+Training IQR,E11 History + similarity | all | raw,E11 History + similarity | all | raw,E11 History + similarity | iqr | raw,0.013244336708643445,-0.029401905241348558
+Training IQR,E8 xgboost absolute depth=2 | all | log1p,E8 xgboost absolute depth=2 | all | log1p,E8 xgboost absolute depth=2 | iqr | log1p,0.0058766836572630154,-0.025431386887110996
+Training IQR,E1 Type median | all | raw,E1 Type median | all | raw,E1 Type median | iqr | raw,-0.016689695177492858,-0.040241904073170964
+Training IQR,E8 xgboost absolute depth=2 | all | raw,E8 xgboost absolute depth=2 | all | raw,E8 xgboost absolute depth=2 | iqr | raw,0.025278076535717453,-0.026808646047412843
+Training IQR,E7 boosting absolute depth=2 | all | log1p,E7 boosting absolute depth=2 | all | log1p,E7 boosting absolute depth=2 | iqr | log1p,0.02222902671839755,-0.020335488992082595
+Training IQR,E4 minilm K=20 | all | raw,E4 minilm K=20 | all | raw,E4 minilm K=20 | iqr | raw,0.0,0.0
+Training IQR,E7 boosting absolute depth=2 | all | raw,E7 boosting absolute depth=2 | all | raw,E7 boosting absolute depth=2 | iqr | raw,0.030342350267400064,-0.01591011496105743
+Training IQR,E9C Category history | all | raw,E9C Category history | all | raw,E9C Category history | iqr | raw,0.019222864914047122,-0.009499893187820518
+Training IQR,E3 tfidf K=20 | all | raw,E3 tfidf K=20 | all | raw,E3 tfidf K=20 | iqr | raw,-0.15017533472419675,-0.0445020594146337
+Training IQR,E6 forest absolute depth=2 | all | log1p,E6 forest absolute depth=2 | all | log1p,E6 forest absolute depth=2 | iqr | log1p,0.04155215102304677,-0.02564524073504959
+Training IQR,E4H hybrid K=20 | all | raw,E4H hybrid K=20 | all | raw,E4H hybrid K=20 | iqr | raw,-0.05725829745333133,-0.03774391219512108
+Training IQR,E7 boosting absolute depth=4 | all | raw,E7 boosting absolute depth=4 | all | raw,E7 boosting absolute depth=4 | iqr | raw,0.1024798045423978,-0.0012338739272825805
+Training IQR,E6 forest absolute depth=2 | all | raw,E6 forest absolute depth=2 | all | raw,E6 forest absolute depth=2 | iqr | raw,0.09151370042562235,0.09732111412144206
+Training IQR,E8 xgboost absolute depth=4 | all | raw,E8 xgboost absolute depth=4 | all | raw,E8 xgboost absolute depth=4 | iqr | raw,0.10376636161073005,-0.011662139978404262
+Training IQR,E2 Type + priority median | all | raw,E2 Type + priority median | all | raw,E2 Type + priority median | iqr | raw,0.023953804742187224,0.1115614215365861
+Training IQR,E6 forest absolute depth=4 | all | raw,E6 forest absolute depth=4 | all | raw,E6 forest absolute depth=4 | iqr | raw,0.14101275200833463,0.19182940553150551
+Training IQR,E4 minilm K=10 | all | raw,E4 minilm K=10 | all | raw,E4 minilm K=10 | iqr | raw,0.0,0.0
+Training IQR,B2 Ridge title | all | log1p,B2 Ridge title | all | log1p,B2 Ridge title | iqr | log1p,0.2314052412321006,0.4857098014988619
+Training IQR,B2 Ridge both | all | log1p,B2 Ridge both | all | log1p,B2 Ridge both | iqr | log1p,0.27869662661573535,0.5296580522475614
+Training IQR,E5 Quantile title alpha=0.001 | all | raw,E5 Quantile title alpha=0.001 | all | raw,E5 Quantile title alpha=0.001 | iqr | raw,0.1999946045765224,-0.006680955352129203
+Training IQR,E5 Quantile both alpha=0.001 | all | raw,E5 Quantile both alpha=0.001 | all | raw,E5 Quantile both alpha=0.001 | iqr | raw,0.31136643263667274,0.04002163597548236
+Training IQR,E3 tfidf K=10 | all | raw,E3 tfidf K=10 | all | raw,E3 tfidf K=10 | iqr | raw,-0.536767489745996,-0.15240190299999945
+Training IQR,E4H hybrid K=10 | all | raw,E4H hybrid K=10 | all | raw,E4H hybrid K=10 | iqr | raw,-0.25041679393167904,-0.11020420534146425
+Training IQR,E4 minilm K=5 | all | raw,E4 minilm K=5 | all | raw,E4 minilm K=5 | iqr | raw,0.0,0.0
+Training IQR,E4 minilm K=3 | all | raw,E4 minilm K=3 | all | raw,E4 minilm K=3 | iqr | raw,0.0,0.0
+Training IQR,E3 tfidf K=5 | all | raw,E3 tfidf K=5 | all | raw,E3 tfidf K=5 | iqr | raw,-0.8110670369272306,-0.8217544612682923
+Training IQR,E4H hybrid K=5 | all | raw,E4H hybrid K=5 | all | raw,E4H hybrid K=5 | iqr | raw,-0.47130439928079415,-0.04030913292682836
+Training IQR,E4H hybrid K=3 | all | raw,E4H hybrid K=3 | all | raw,E4H hybrid K=3 | iqr | raw,-0.6131834947144696,-2.4488358688780503
+Training IQR,E3 tfidf K=3 | all | raw,E3 tfidf K=3 | all | raw,E3 tfidf K=3 | iqr | raw,-0.9716037113836506,-2.5617300773170726
+Training IQR,E8 xgboost squared depth=4 | all | raw,E8 xgboost squared depth=4 | all | raw,E8 xgboost squared depth=4 | iqr | raw,2.137187333040443,4.109847213864698
+Training IQR,B1 Global mean | all | raw,B1 Global mean | all | raw,B1 Global mean | iqr | raw,2.2169264988191477,2.9446155333054813
+Training IQR,E7 boosting squared depth=4 | all | raw,E7 boosting squared depth=4 | all | raw,E7 boosting squared depth=4 | iqr | raw,2.178942643877763,4.156674515206597
+Training IQR,B2 Ridge title | all | raw,B2 Ridge title | all | raw,B2 Ridge title | iqr | raw,2.283090550909117,4.4707993433977835
+Training IQR,E6 forest squared depth=2 | all | raw,E6 forest squared depth=2 | all | raw,E6 forest squared depth=2 | iqr | raw,2.2762832034250664,3.451504265464645
+Training IQR,E6 forest squared depth=4 | all | raw,E6 forest squared depth=4 | all | raw,E6 forest squared depth=4 | iqr | raw,2.27800917462973,3.7959030259990225
+Training IQR,E7 boosting squared depth=2 | all | raw,E7 boosting squared depth=2 | all | raw,E7 boosting squared depth=2 | iqr | raw,2.27985551560238,3.699187334534818
+Training IQR,E8 xgboost squared depth=2 | all | raw,E8 xgboost squared depth=2 | all | raw,E8 xgboost squared depth=2 | iqr | raw,2.294070892927672,3.6508833514716486
+Training IQR,B2 Ridge both | all | raw,B2 Ridge both | all | raw,B2 Ridge both | iqr | raw,2.523379516429083,5.4777869932786185
+Target transform,B2 Ridge both | iqr | log1p,B2 Ridge both | iqr | raw,B2 Ridge both | iqr | log1p,0.08549303508564154,0.012166129048853058
+Target transform,B2 Ridge title | iqr | log1p,B2 Ridge title | iqr | raw,B2 Ridge title | iqr | log1p,0.1032065449579962,0.01773386708251934
+Target transform,E10 Text counts + TF-IDF | all | log1p,E10 Text counts + TF-IDF | all | raw,E10 Text counts + TF-IDF | all | log1p,0.00906966262517983,-0.0035309390951088204
+Target transform,E12 History + text + similarity | all | log1p,E12 History + text + similarity | all | raw,E12 History + text + similarity | all | log1p,0.0033352193956694975,-0.004591433441867743
+Target transform,E10 Text counts + TF-IDF | iqr | log1p,E10 Text counts + TF-IDF | iqr | raw,E10 Text counts + TF-IDF | iqr | log1p,-0.00868912582414616,-0.012562044656973193
+Target transform,E12 History + text + similarity | iqr | log1p,E12 History + text + similarity | iqr | raw,E12 History + text + similarity | iqr | log1p,-0.007488221193135303,-0.011889627176087103
+Target transform,E5 Quantile title alpha=0.01 | all | log1p,E5 Quantile title alpha=0.01 | all | raw,E5 Quantile title alpha=0.01 | all | log1p,0.00015505538606053193,0.0
+Target transform,E6 forest absolute depth=2 | iqr | log1p,E6 forest absolute depth=2 | iqr | raw,E6 forest absolute depth=2 | iqr | log1p,0.008921361701752062,-0.0062668684353131
+Target transform,E8 xgboost absolute depth=2 | iqr | log1p,E8 xgboost absolute depth=2 | iqr | raw,E8 xgboost absolute depth=2 | iqr | log1p,-0.0027810614328602767,-0.005648118219641063
+Target transform,E7 boosting absolute depth=2 | iqr | log1p,E7 boosting absolute depth=2 | iqr | raw,E7 boosting absolute depth=2 | iqr | log1p,-0.001259677511631807,-0.004112731868462838
+Target transform,E8 xgboost absolute depth=2 | all | log1p,E8 xgboost absolute depth=2 | all | raw,E8 xgboost absolute depth=2 | all | log1p,0.01662033144559416,-0.00702537737994291
+Target transform,E7 boosting absolute depth=2 | all | log1p,E7 boosting absolute depth=2 | all | raw,E7 boosting absolute depth=2 | all | log1p,0.006853646037370709,0.0003126421625623266
+Target transform,E6 forest absolute depth=2 | all | log1p,E6 forest absolute depth=2 | all | raw,E6 forest absolute depth=2 | all | log1p,0.05888291110432764,0.11669948642117856
+Target transform,E5 Quantile title alpha=0.01 | iqr | log1p,E5 Quantile title alpha=0.01 | iqr | raw,E5 Quantile title alpha=0.01 | iqr | log1p,-1.4594200141715419e-05,0.0
+Target transform,B2 Ridge title | all | log1p,B2 Ridge title | all | raw,B2 Ridge title | all | log1p,2.1548918546350126,4.002823408981441
+Target transform,B2 Ridge both | all | log1p,B2 Ridge both | all | raw,B2 Ridge both | all | log1p,2.330175924898989,4.96029507007991
+Absolute loss,E7 boosting absolute depth=4 | iqr | raw,E7 boosting squared depth=4 | iqr | raw,E7 boosting absolute depth=4 | iqr | raw,0.12735560364728027,0.05355128865449377
+Absolute loss,E8 xgboost absolute depth=2 | iqr | raw,E8 xgboost squared depth=2 | iqr | raw,E8 xgboost absolute depth=2 | iqr | raw,0.10371098901170228,0.017990996532307513
+Absolute loss,E8 xgboost absolute depth=4 | iqr | raw,E8 xgboost squared depth=4 | iqr | raw,E8 xgboost absolute depth=4 | iqr | raw,0.12227172077176807,0.057492877308883195
+Absolute loss,E7 boosting absolute depth=2 | iqr | raw,E7 boosting squared depth=2 | iqr | raw,E7 boosting absolute depth=2 | iqr | raw,0.10221657727327127,0.018247625181367688
+Absolute loss,E6 forest absolute depth=4 | iqr | raw,E6 forest squared depth=4 | iqr | raw,E6 forest absolute depth=4 | iqr | raw,0.08337826229724854,0.06884998986281854
+Absolute loss,E6 forest absolute depth=2 | iqr | raw,E6 forest squared depth=2 | iqr | raw,E6 forest absolute depth=2 | iqr | raw,0.0758903940203357,0.029738913953164747
+Absolute loss,E8 xgboost absolute depth=2 | all | raw,E8 xgboost squared depth=2 | all | raw,E8 xgboost absolute depth=2 | all | raw,2.3725038054036567,3.695682994051369
+Absolute loss,E7 boosting absolute depth=2 | all | raw,E7 boosting squared depth=2 | all | raw,E7 boosting absolute depth=2 | all | raw,2.351729742608251,3.733345074677243
+Absolute loss,E7 boosting absolute depth=4 | all | raw,E7 boosting squared depth=4 | all | raw,E7 boosting absolute depth=4 | all | raw,2.2038184429826453,4.2114596777883735
+Absolute loss,E6 forest absolute depth=2 | all | raw,E6 forest squared depth=2 | all | raw,E6 forest absolute depth=2 | all | raw,2.2606598970197798,3.3839220652963675
+Absolute loss,E8 xgboost absolute depth=4 | all | raw,E8 xgboost squared depth=4 | all | raw,E8 xgboost absolute depth=4 | all | raw,2.155692692201481,4.179002231151985
+Absolute loss,E6 forest absolute depth=4 | all | raw,E6 forest squared depth=4 | all | raw,E6 forest absolute depth=4 | all | raw,2.220374684918644,3.6729236103303355
+Loss family,Title Ridge → title quantile,B2 Ridge title | all | raw,E5 Quantile title alpha=0.01 | all | raw,2.340038257670928,4.323729333169193
+Loss family,Full-text Ridge → full-text quantile,B2 Ridge both | all | raw,E5 Quantile both alpha=0.01 | all | raw,2.531858881385907,5.305960047729411
+Feature ablation,Category history,E8 xgboost absolute depth=2 | all | raw,E9C Category history | all | raw,-0.00872997350622029,-0.026384539559725972
+Feature ablation,Assignee history,E9C Category history | all | raw,E9 Category + assignee history | all | raw,0.04615248359454416,0.03608756152819037
+Feature ablation,Text counts and missingness,E8 xgboost absolute depth=2 | all | raw,E10C Text counts and missingness | all | raw,0.04615921896490516,-0.03243603414843399
+Feature ablation,TF-IDF beyond text counts,E10C Text counts and missingness | all | raw,E10 Text counts + TF-IDF | all | raw,0.022434810724904608,0.14519894756554308
+Feature ablation,MiniLM beyond text counts,E10C Text counts and missingness | all | raw,E10 Text counts + MiniLM | all | raw,0.008808034170977308,0.1209624039048709
+Feature ablation,Hybrid beyond text counts,E10C Text counts and missingness | all | raw,E10 Text counts + hybrid | all | raw,-0.025736459009065626,0.14538141174756802
+Feature ablation,Similarity beyond structured inputs,E8 xgboost absolute depth=2 | all | raw,E11S Similarity | all | raw,0.026936373504332423,0.08129601633098638
+Feature ablation,Similarity beyond history,E9 Category + assignee history | all | raw,E11 History + similarity | all | raw,-0.019105237190342628,0.03130991204784195
+Feature ablation,Text beyond history and similarity,E11 History + similarity | all | raw,E12 History + text + similarity | all | raw,0.04885745899676053,0.08342289547041926
+Feature ablation,History beyond text and similarity,E12H Text + similarity | all | raw,E12 History + text + similarity | all | raw,-0.007623786438498037,0.0060763952909574925
+Feature ablation,Similarity beyond history and text,E12S History + text | all | raw,E12 History + text + similarity | all | raw,0.005000594595170327,0.006838390928985305
+Feature ablation,History and similarity beyond text,E10 Text counts + TF-IDF | all | raw,E12 History + text + similarity | all | raw,-0.0014192977950679975,0.011672916069616512

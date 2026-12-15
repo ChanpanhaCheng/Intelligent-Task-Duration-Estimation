@@ -1,0 +1,55 @@
+{
+  "schema": "jira-work-start-source-projection-v1",
+  "source_url": "https://issues.apache.org/jira/rest/api/2/issue/OFBIZ-12881?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+  "history_ui": "https://issues.apache.org/jira/browse/OFBIZ-12881?page=com.atlassian.jira.plugin.system.issuetabpanels:changehistory-tabpanel",
+  "captured_at": "2026-12-12T09:28:11.513Z",
+  "tracker_issue_id": "13566259",
+  "issue_key": "OFBIZ-12881",
+  "project_id": "apache_ofbiz",
+  "snapshot": {
+    "created_at": "2024-01-26T08:03:15.058Z",
+    "summary": "URL constructor is deprecated in Java 20",
+    "description_omitted": "Nonempty tracker description text is omitted from the public evidence projection.",
+    "issuetype": {
+      "id": "4",
+      "name": "Improvement"
+    },
+    "priority": {
+      "id": "4",
+      "name": "Minor"
+    },
+    "assignee_pseudonym": "jira-sha256:3a5f145644749618646b4cd415693cb78f21a6bbd5e80eb91fc84c528455d3f6",
+    "description_sha256_utf8": "b33c2c89700ee030e597729b164bcdc50ffe3a72810d2a368ba12a99b8abf4d5"
+  },
+  "first_work_start": {
+    "event_id": "21807553",
+    "at": "2024-01-29T09:22:06.637Z",
+    "field": "status",
+    "from": "1",
+    "fromString": "Open",
+    "to": "3",
+    "toString": "In Progress"
+  },
+  "changelog": {
+    "start_at": 0,
+    "max_results": 3,
+    "reported_group_count": 3,
+    "returned_group_count": 3,
+    "scope": [
+      "summary",
+      "description",
+      "issuetype",
+      "issue type",
+      "priority",
+      "assignee"
+    ],
+    "field_changes": [],
+    "description_last_change_at": null,
+    "subsequent_description_changes_after_work_start": 0
+  },
+  "export_alignment": {
+    "created_at": "2024-01-26T08:03:15Z",
+    "source_created_utc_floor_seconds_matches_export": true,
+    "work_start_exact_match": true
+  }
+}

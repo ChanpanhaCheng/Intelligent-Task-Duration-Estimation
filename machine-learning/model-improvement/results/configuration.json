@@ -1,0 +1,287 @@
+{
+  "seed": 42,
+  "dataset": "artifacts/preprocessing/cleaned.csv",
+  "dataset_sha256": "b870578b601882f969e4ef688d54c04cb14075c7119783e9d5cce5f0ce13f1cb",
+  "cleaned_records": 1767,
+  "splits": {
+    "validation_starts": "2025-12-09T15:21:45.567000+00:00",
+    "test_starts": "2026-06-30T12:08:33.001000+00:00",
+    "candidate_sizes": {
+      "train": 1236,
+      "val": 265,
+      "test": 266
+    },
+    "sizes": {
+      "train": 1222,
+      "val": 251,
+      "test": 266
+    },
+    "label_maturity_exclusions": {
+      "train": 14,
+      "val": 14,
+      "test": 0
+    }
+  },
+  "final_refit_rows": 1486,
+  "validation_overall_winner": "tune-091",
+  "validation_history_audit": {
+    "rows_checked": 251,
+    "all_fields_match": 1,
+    "exported_count_greater": 250,
+    "rebuilt_sources": {
+      "assignee": 246,
+      "global_median": 5
+    }
+  },
+  "features": {
+    "Structured": [
+      "Structured"
+    ],
+    "TF-IDF": [
+      "TF-IDF"
+    ],
+    "MiniLM": [
+      "MiniLM"
+    ],
+    "TF-IDF + MiniLM": [
+      "TF-IDF",
+      "MiniLM"
+    ],
+    "TF-IDF + Structured": [
+      "TF-IDF",
+      "Structured"
+    ],
+    "MiniLM + Structured": [
+      "MiniLM",
+      "Structured"
+    ],
+    "TF-IDF + MiniLM + Structured": [
+      "TF-IDF",
+      "MiniLM",
+      "Structured"
+    ]
+  },
+  "embedding": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "embedding_dimension": 384,
+    "max_sequence_length": 256,
+    "normalize_embeddings": true,
+    "precision": "float32",
+    "batch_size": 32,
+    "device": "cpu",
+    "backend": "torch",
+    "truncation_side": "right",
+    "input_column": "combined_text"
+  },
+  "development_truncation": {
+    "title_clean": 0,
+    "description_clean": 173
+  },
+  "test_truncation": {
+    "title_clean": 0,
+    "description_clean": 119
+  },
+  "screen_defaults": {
+    "Ridge": {
+      "alpha": 10.0,
+      "solver": "lsqr"
+    },
+    "Random Forest": {
+      "n_estimators": 50,
+      "max_depth": 6,
+      "min_samples_split": 4,
+      "min_samples_leaf": 6,
+      "max_features": 0.1,
+      "n_jobs": 1
+    },
+    "Gradient Boosting": {
+      "n_estimators": 50,
+      "max_depth": 2,
+      "learning_rate": 0.06,
+      "min_samples_split": 4,
+      "min_samples_leaf": 6,
+      "subsample": 0.85,
+      "max_features": 0.1
+    },
+    "XGBoost": {
+      "n_estimators": 60,
+      "max_depth": 2,
+      "learning_rate": 0.06,
+      "min_child_weight": 4,
+      "subsample": 0.85,
+      "colsample_bytree": 0.25,
+      "reg_alpha": 0.0,
+      "reg_lambda": 2.0,
+      "tree_method": "hist",
+      "max_bin": 64,
+      "n_jobs": 1
+    }
+  },
+  "search_values": {
+    "Ridge": {
+      "alpha": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0
+      ]
+    },
+    "Random Forest": {
+      "n_estimators": [
+        60,
+        100
+      ],
+      "max_depth": [
+        3,
+        6,
+        10
+      ],
+      "min_samples_split": [
+        4,
+        10,
+        20
+      ],
+      "min_samples_leaf": [
+        4,
+        8,
+        15
+      ],
+      "max_features": [
+        0.06,
+        0.12,
+        0.25
+      ]
+    },
+    "Gradient Boosting": {
+      "n_estimators": [
+        60,
+        100,
+        140
+      ],
+      "learning_rate": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "max_depth": [
+        1,
+        2,
+        3
+      ],
+      "min_samples_split": [
+        4,
+        10,
+        20
+      ],
+      "min_samples_leaf": [
+        4,
+        8,
+        15
+      ],
+      "subsample": [
+        0.7,
+        0.85,
+        1.0
+      ]
+    },
+    "XGBoost": {
+      "n_estimators": [
+        60,
+        100,
+        140
+      ],
+      "learning_rate": [
+        0.025,
+        0.05,
+        0.1
+      ],
+      "max_depth": [
+        1,
+        2,
+        3
+      ],
+      "min_child_weight": [
+        2,
+        4,
+        8
+      ],
+      "subsample": [
+        0.7,
+        0.85,
+        1.0
+      ],
+      "colsample_bytree": [
+        0.12,
+        0.25,
+        0.5
+      ],
+      "reg_alpha": [
+        0.0,
+        0.1,
+        1.0
+      ],
+      "reg_lambda": [
+        1.0,
+        2.0,
+        8.0
+      ]
+    }
+  },
+  "tuning_draws": {
+    "Ridge": 6,
+    "Random Forest": 8,
+    "Gradient Boosting": 9,
+    "XGBoost": 9
+  },
+  "losses_by_family": {
+    "Ridge": [
+      "",
+      {
+        "Squared error": null
+      }
+    ],
+    "Random Forest": [
+      "criterion",
+      {
+        "Squared error": "squared_error",
+        "Absolute error": "absolute_error"
+      }
+    ],
+    "Gradient Boosting": [
+      "loss",
+      {
+        "Squared error": "squared_error",
+        "Absolute error": "absolute_error",
+        "Huber": "huber"
+      }
+    ],
+    "XGBoost": [
+      "objective",
+      {
+        "Squared error": "reg:squarederror",
+        "Absolute error": "reg:absoluteerror",
+        "Pseudo-Huber": "reg:pseudohubererror"
+      }
+    ]
+  },
+  "prediction_floor_days": 0,
+  "test_previously_scored": true,
+  "test_history": "frozen at test start",
+  "python": "3.13.7",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0"
+  }
+}

@@ -1,0 +1,11 @@
+field,mae_increase_days,std_days
+TF-IDF / title_clean,0.10786131429440853,0.03682738715321945
+TF-IDF / description_clean,0.053645047085154385,0.031478022658589025
+Structured / log_prior_completed_tasks,0.0017904662178771958,0.006879530445644078
+Structured / assignee_average_completion_days,0.0015332227183263657,0.013086221515834138
+Structured / task_type_standard,0.0008100216130770388,0.0033433034340082262
+Structured / priority_standard,0.0004942440136861403,0.0012183659895137692
+Structured / average_source,0.00013086800556258993,0.0004572118374197037
+Structured / start_day_of_week,0.0,0.0
+Structured / is_weekend,0.0,0.0
+Structured / start_month,-0.0049393236371764624,0.002410301541072355

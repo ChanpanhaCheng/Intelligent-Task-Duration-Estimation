@@ -1,0 +1,999 @@
+{
+  "seed": 42,
+  "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "checkpoint_hash": "1e1905441ddcb813d85090821ccff1aa8a9881347a8f5ceb2ca4156f8ebcb0f6",
+  "checkpoint_files": {
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+    "config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+    "config_sentence_transformers.json": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+    "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "sentence_bert_config.json": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+    "special_tokens_map.json": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "tokenizer_config.json": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "manifest_sha256": "c1c8cfcd218bd31d4722192a3b92d9a2ca16cb24510a4c818a2508b70704af1b",
+  "dataset_sha256": "4a2229afe70675746c5872460473ba3416a332a68d162520f4fc21293f1d9898",
+  "split": {
+    "validation_start_utc": "2025-12-09T15:21:45.567000+00:00",
+    "development_end_utc": "2026-06-30T12:08:33.001000+00:00",
+    "candidate_sizes": {
+      "train": 1236,
+      "val": 265
+    },
+    "sizes": {
+      "train": 1222,
+      "val": 251
+    },
+    "label_maturity_exclusions": {
+      "train": 14,
+      "val": 14
+    }
+  },
+  "cohort": {
+    "train": 980,
+    "validation": 205,
+    "training_folds": [
+      {
+        "fold": 1,
+        "outer_cutoff": "2024-05-23T09:31:14.920000+00:00",
+        "proper_cutoff": "2024-04-16T05:25:46.011000+00:00",
+        "proper_n": 103,
+        "calibration_n": 37,
+        "maturity_gap_n": 6,
+        "max_proper_resolved": "2024-04-11T16:21:21.788000+00:00",
+        "max_calibration_resolved": "2024-05-23T07:34:19.182000+00:00",
+        "train_n": 146,
+        "score_n": 157,
+        "threshold_train_counts": {
+          "PD-E5-gt1": [
+            91,
+            55
+          ],
+          "PD-E5-gt7": [
+            122,
+            24
+          ],
+          "PD-E5-gt20": [
+            135,
+            11
+          ],
+          "PD-E6": [
+            91,
+            31,
+            24
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "outer_cutoff": "2024-10-15T06:10:09.293000+00:00",
+        "proper_cutoff": "2024-08-10T07:46:52.380000+00:00",
+        "proper_n": 218,
+        "calibration_n": 76,
+        "maturity_gap_n": 8,
+        "max_proper_resolved": "2024-08-10T07:17:15.531000+00:00",
+        "max_calibration_resolved": "2024-10-14T17:36:23.058000+00:00",
+        "train_n": 302,
+        "score_n": 167,
+        "threshold_train_counts": {
+          "PD-E5-gt1": [
+            175,
+            127
+          ],
+          "PD-E5-gt7": [
+            250,
+            52
+          ],
+          "PD-E5-gt20": [
+            279,
+            23
+          ],
+          "PD-E6": [
+            175,
+            75,
+            52
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "outer_cutoff": "2025-01-09T14:12:49.199000+00:00",
+        "proper_cutoff": "2024-11-06T11:13:40.194000+00:00",
+        "proper_n": 346,
+        "calibration_n": 118,
+        "maturity_gap_n": 6,
+        "max_proper_resolved": "2024-11-05T14:56:49.980000+00:00",
+        "max_calibration_resolved": "2025-01-09T14:10:52.095000+00:00",
+        "train_n": 470,
+        "score_n": 156,
+        "threshold_train_counts": {
+          "PD-E5-gt1": [
+            285,
+            185
+          ],
+          "PD-E5-gt7": [
+            393,
+            77
+          ],
+          "PD-E5-gt20": [
+            436,
+            34
+          ],
+          "PD-E6": [
+            285,
+            108,
+            77
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "outer_cutoff": "2025-03-13T13:23:55.176000+00:00",
+        "proper_cutoff": "2025-01-08T07:48:32.060000+00:00",
+        "proper_n": 462,
+        "calibration_n": 156,
+        "maturity_gap_n": 6,
+        "max_proper_resolved": "2025-01-08T05:37:31.798000+00:00",
+        "max_calibration_resolved": "2025-03-13T11:44:39.192000+00:00",
+        "train_n": 624,
+        "score_n": 173,
+        "threshold_train_counts": {
+          "PD-E5-gt1": [
+            375,
+            249
+          ],
+          "PD-E5-gt7": [
+            527,
+            97
+          ],
+          "PD-E5-gt20": [
+            583,
+            41
+          ],
+          "PD-E6": [
+            375,
+            152,
+            97
+          ]
+        }
+      },
+      {
+        "fold": 5,
+        "outer_cutoff": "2025-07-14T05:56:50.285000+00:00",
+        "proper_cutoff": "2025-03-04T14:05:52.018000+00:00",
+        "proper_n": 583,
+        "calibration_n": 200,
+        "maturity_gap_n": 15,
+        "max_proper_resolved": "2025-03-04T04:28:10.358000+00:00",
+        "max_calibration_resolved": "2025-07-12T05:21:49.363000+00:00",
+        "train_n": 798,
+        "score_n": 171,
+        "threshold_train_counts": {
+          "PD-E5-gt1": [
+            459,
+            339
+          ],
+          "PD-E5-gt7": [
+            661,
+            137
+          ],
+          "PD-E5-gt20": [
+            738,
+            60
+          ],
+          "PD-E6": [
+            459,
+            202,
+            137
+          ]
+        }
+      }
+    ]
+  },
+  "thresholds": {
+    "PD-E5-gt1": [
+      1
+    ],
+    "PD-E5-gt7": [
+      7
+    ],
+    "PD-E5-gt20": [
+      20
+    ],
+    "PD-E6": [
+      1,
+      7
+    ]
+  },
+  "threshold_policy": "Prespecified 1, 7 and 20 days; 1/7 fixed for routing, training support verified.",
+  "min_expert_n": 20,
+  "cqr_min_calibration_n": 25,
+  "cqr_proper_fraction": 0.75,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "families": [
+    "ridge",
+    "ridge10",
+    "median_quantile",
+    "forest",
+    "boosting",
+    "xgboost",
+    "catboost"
+  ],
+  "classifier_families": [
+    "dummy",
+    "logistic",
+    "forest",
+    "xgboost",
+    "catboost"
+  ],
+  "ridge_alpha_grid": [
+    1.0,
+    10.0
+  ],
+  "advancement": {
+    "median_fold_wins_at_least": 4,
+    "weekly_lower_gt": 0.5,
+    "fortnightly_lower_gt": 0.0,
+    "bootstrap_draws_per_block_scheme": 5000
+  },
+  "selection": {
+    "point_leader": "PD-E3",
+    "new_point_leader": "PD-E4-drop-age",
+    "retained_additions": [],
+    "architectures": {
+      "PD-single": "PD-single-boosting",
+      "PD-E7": "PD-E7-catboost",
+      "PD-E8-mean": "PD-E8-mean-catboost",
+      "PD-E8-median": "PD-E8-median-boosting",
+      "PD-E9": "PD-E9-catboost"
+    },
+    "point_candidates": [
+      "PD-E3",
+      "PD-E4-drop-age",
+      "PD-E7-catboost",
+      "PD-E8-mean-catboost",
+      "PD-E8-median-boosting",
+      "PD-E9-catboost",
+      "PD-single-boosting"
+    ],
+    "classifiers": {
+      "PD-E5-gt1": "xgboost",
+      "PD-E5-gt7": "xgboost",
+      "PD-E5-gt20": "catboost",
+      "PD-E6": "logistic"
+    },
+    "interval": "boosting",
+    "routing_classifier": "logistic"
+  },
+  "trials": {
+    "PD-E0": {
+      "key": "PD-E0",
+      "label": "Unfiltered fit median",
+      "groups": [],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "word",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 1000,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "truncate",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 1.0,
+        "tree": false
+      },
+      "regime": "all",
+      "target": "raw",
+      "model": "median",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E1": {
+      "key": "PD-E1",
+      "label": "A3 Ridge exact replay",
+      "groups": [
+        "lexical"
+      ],
+      "rep": {
+        "cleaner": "baseline",
+        "layout": "separate",
+        "analyzer": "word",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 1200,
+        "min_df": 1,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "truncate",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 1.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E2": {
+      "key": "PD-E2",
+      "label": "CV-selected weighted fusion",
+      "groups": [
+        "lexical",
+        "semantic"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E3": {
+      "key": "PD-E3",
+      "label": "Median quantile on E6",
+      "groups": [
+        "lexical",
+        "semantic"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "quantile",
+      "loss": "absolute",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-NLP-lexical": {
+      "key": "PD-NLP-lexical",
+      "label": "Matched TF-IDF only",
+      "groups": [
+        "lexical"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-NLP-semantic": {
+      "key": "PD-NLP-semantic",
+      "label": "Matched MiniLM only",
+      "groups": [
+        "semantic"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-NLP-unweighted": {
+      "key": "PD-NLP-unweighted",
+      "label": "Unit-weight TF-IDF + MiniLM",
+      "groups": [
+        "lexical",
+        "semantic"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 1.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-NLP-structured": {
+      "key": "PD-NLP-structured",
+      "label": "E6 + structured",
+      "groups": [
+        "lexical",
+        "semantic",
+        "structured"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-ablate-age": {
+      "key": "PD-ablate-age",
+      "label": "E6 + age",
+      "groups": [
+        "lexical",
+        "semantic",
+        "age"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-ablate-developer_history": {
+      "key": "PD-ablate-developer_history",
+      "label": "E6 + developer_history",
+      "groups": [
+        "lexical",
+        "semantic",
+        "developer_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-ablate-project_history": {
+      "key": "PD-ablate-project_history",
+      "label": "E6 + project_history",
+      "groups": [
+        "lexical",
+        "semantic",
+        "project_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-ablate-complexity": {
+      "key": "PD-ablate-complexity",
+      "label": "E6 + complexity",
+      "groups": [
+        "lexical",
+        "semantic",
+        "complexity"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E4": {
+      "key": "PD-E4",
+      "label": "E6 + structured, age and histories",
+      "groups": [
+        "lexical",
+        "semantic",
+        "structured",
+        "age",
+        "developer_history",
+        "project_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E4-drop-structured": {
+      "key": "PD-E4-drop-structured",
+      "label": "E4 without structured",
+      "groups": [
+        "lexical",
+        "semantic",
+        "age",
+        "developer_history",
+        "project_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E4-drop-age": {
+      "key": "PD-E4-drop-age",
+      "label": "E4 without age",
+      "groups": [
+        "lexical",
+        "semantic",
+        "structured",
+        "developer_history",
+        "project_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E4-drop-developer_history": {
+      "key": "PD-E4-drop-developer_history",
+      "label": "E4 without developer_history",
+      "groups": [
+        "lexical",
+        "semantic",
+        "structured",
+        "age",
+        "project_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    },
+    "PD-E4-drop-project_history": {
+      "key": "PD-E4-drop-project_history",
+      "label": "E4 without project_history",
+      "groups": [
+        "lexical",
+        "semantic",
+        "structured",
+        "age",
+        "developer_history"
+      ],
+      "rep": {
+        "cleaner": "technical",
+        "layout": "separate",
+        "analyzer": "both",
+        "word_ngram": [
+          1,
+          2
+        ],
+        "char_ngram": [
+          3,
+          5
+        ],
+        "max_features": 500,
+        "min_df": 2,
+        "sublinear": true,
+        "mini_layout": "separate",
+        "mini_mode": "length_weighted",
+        "mini_pca": 0,
+        "lexical_weight": 1.0,
+        "semantic_weight": 1.0,
+        "description_weight": 2.0,
+        "tree": false
+      },
+      "regime": "iqr",
+      "target": "log1p",
+      "model": "ridge",
+      "loss": "squared",
+      "alpha": 1.0,
+      "similarity": "semantic",
+      "k": 20
+    }
+  },
+  "shared_routing_trial": {
+    "key": "PD-reduced",
+    "label": "All-label reduced E6 + structured",
+    "groups": [
+      "lexical",
+      "semantic",
+      "structured"
+    ],
+    "rep": {
+      "cleaner": "technical",
+      "layout": "separate",
+      "analyzer": "both",
+      "word_ngram": [
+        1,
+        2
+      ],
+      "char_ngram": [
+        3,
+        5
+      ],
+      "max_features": 500,
+      "min_df": 2,
+      "sublinear": true,
+      "mini_layout": "separate",
+      "mini_mode": "length_weighted",
+      "mini_pca": 32,
+      "lexical_weight": 1.0,
+      "semantic_weight": 1.0,
+      "description_weight": 2.0,
+      "tree": true
+    },
+    "regime": "all",
+    "target": "log1p",
+    "model": "ridge",
+    "loss": "squared",
+    "alpha": 1.0,
+    "similarity": "semantic",
+    "k": 20
+  },
+  "versions": {
+    "python": "3.14.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.24.1",
+    "torch": "2.15.0",
+    "threadpoolctl": "3.8.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "code_sha256": {
+    "predictive_pipeline.py": "6d203b9341f6bcfc80019f012db842d818016d6178b822f76f7c0772112ac56d",
+    "predictive_reporting.py": "a25c33b561c2fb274b61235e4141c062e95a72e2495b5a55362945736b95c172"
+  },
+  "independent_test": "unscored"
+}

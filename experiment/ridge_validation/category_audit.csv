@@ -1,0 +1,54 @@
+dimension,category,train_n,iqr_train_n,validation_n,individually_encoded_in_iqr_fit,validation_insufficient_n
+Task type,Bug Fix,197,169,52,True,False
+Task type,Dependency,6,5,0,False,True
+Task type,Documentation,4,3,1,False,True
+Task type,Epic,3,1,0,False,True
+Task type,Feature Development,15,8,5,False,True
+Task type,Improvement,201,152,53,True,False
+Task type,Story,5,5,0,False,True
+Task type,Sub-task,37,33,19,True,True
+Task type,Task,271,239,50,True,False
+Task type,Technical task,238,217,21,True,False
+Task type,Test,3,2,3,False,True
+Task type,Wish,0,0,1,False,True
+Priority,High,14,12,5,True,True
+Priority,Highest,5,3,0,False,True
+Priority,Low,258,230,41,True,False
+Priority,Lowest,39,35,8,True,True
+Priority,Normal,664,554,151,True,False
+Type + priority,Bug Fix / High,4,4,3,,True
+Type + priority,Bug Fix / Highest,1,1,0,,True
+Type + priority,Bug Fix / Low,47,45,10,,True
+Type + priority,Bug Fix / Lowest,4,1,2,,True
+Type + priority,Bug Fix / Normal,141,118,37,,False
+Type + priority,Dependency / Low,3,2,0,,True
+Type + priority,Dependency / Lowest,1,1,0,,True
+Type + priority,Dependency / Normal,2,2,0,,True
+Type + priority,Documentation / Low,4,3,0,,True
+Type + priority,Documentation / Lowest,0,0,1,,True
+Type + priority,Epic / Highest,2,1,0,,True
+Type + priority,Epic / Normal,1,0,0,,True
+Type + priority,Feature Development / High,1,1,0,,True
+Type + priority,Feature Development / Highest,1,1,0,,True
+Type + priority,Feature Development / Normal,13,6,5,,True
+Type + priority,Improvement / High,4,2,0,,True
+Type + priority,Improvement / Low,44,33,12,,True
+Type + priority,Improvement / Lowest,9,8,1,,True
+Type + priority,Improvement / Normal,144,109,40,,False
+Type + priority,Story / Low,1,1,0,,True
+Type + priority,Story / Normal,4,4,0,,True
+Type + priority,Sub-task / High,0,0,1,,True
+Type + priority,Sub-task / Low,12,11,2,,True
+Type + priority,Sub-task / Lowest,1,1,1,,True
+Type + priority,Sub-task / Normal,24,21,15,,True
+Type + priority,Task / High,5,5,1,,True
+Type + priority,Task / Highest,1,0,0,,True
+Type + priority,Task / Low,108,100,14,,True
+Type + priority,Task / Lowest,10,10,1,,True
+Type + priority,Task / Normal,147,124,34,,False
+Type + priority,Technical task / Low,39,35,2,,True
+Type + priority,Technical task / Lowest,14,14,1,,True
+Type + priority,Technical task / Normal,185,168,18,,True
+Type + priority,Test / Low,0,0,1,,True
+Type + priority,Test / Normal,3,2,2,,True
+Type + priority,Wish / Lowest,0,0,1,,True

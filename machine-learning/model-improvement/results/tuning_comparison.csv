@@ -1,0 +1,5 @@
+model,feature_set,target,loss,before_candidate,after_candidate,before_mae_days,after_mae_days
+Ridge,TF-IDF + MiniLM + Structured,log1p,Squared error,screen-014,tune-071,7.557847779932783,7.5500661662109945
+Random Forest,MiniLM + Structured,log1p,Absolute error,loss-058,tune-080,7.530565869126394,7.495636501841472
+Gradient Boosting,Structured,days,Absolute error,loss-059,tune-085,7.516725535952835,7.518836243189924
+XGBoost,TF-IDF + Structured,log1p,Absolute error,loss-065,tune-091,7.482128081330314,7.453895963355677

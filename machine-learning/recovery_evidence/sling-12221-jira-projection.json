@@ -1,0 +1,69 @@
+{
+  "schema": "jira-work-start-source-projection-v1",
+  "source_url": "https://issues.apache.org/jira/rest/api/2/issue/SLING-12221?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+  "history_ui": "https://issues.apache.org/jira/browse/SLING-12221?page=com.atlassian.jira.plugin.system.issuetabpanels:changehistory-tabpanel",
+  "captured_at": "2026-12-12T09:27:37.755Z",
+  "tracker_issue_id": "13563887",
+  "issue_key": "SLING-12221",
+  "project_id": "apache_sling",
+  "snapshot": {
+    "created_at": "2024-01-08T11:41:16.363Z",
+    "summary": "Upgrade grahpql-java version to 20.3",
+    "description_omitted": "Nonempty tracker description text is omitted from the public evidence projection.",
+    "issuetype": {
+      "id": "1",
+      "name": "Bug"
+    },
+    "priority": {
+      "id": "4",
+      "name": "Minor"
+    },
+    "assignee_pseudonym": "jira-sha256:5e96cc47ce90b81118bc716d508a39ef8f5596588e77f3b87a1335fbd14873c3",
+    "description_sha256_utf8": "6a6312519fc1f730fa82aecee4b8b14a466dad25a4c3c2f31fee1964e63672b3"
+  },
+  "first_work_start": {
+    "event_id": "21773481",
+    "at": "2024-01-08T14:52:40.159Z",
+    "field": "status",
+    "from": "1",
+    "fromString": "Open",
+    "to": "3",
+    "toString": "In Progress"
+  },
+  "changelog": {
+    "start_at": 0,
+    "max_results": 8,
+    "reported_group_count": 8,
+    "returned_group_count": 8,
+    "scope": [
+      "summary",
+      "description",
+      "issuetype",
+      "issue type",
+      "priority",
+      "assignee"
+    ],
+    "field_changes": [
+      {
+        "event_id": "21773290",
+        "at": "2024-01-08T13:54:06.978Z",
+        "field": "description",
+        "values_omitted": true
+      },
+      {
+        "event_id": "21773309",
+        "at": "2024-01-08T13:58:34.722Z",
+        "field": "assignee",
+        "from_pseudonym": null,
+        "to_pseudonym": "jira-sha256:5e96cc47ce90b81118bc716d508a39ef8f5596588e77f3b87a1335fbd14873c3"
+      }
+    ],
+    "description_last_change_at": "2024-01-08T13:54:06.978Z",
+    "subsequent_description_changes_after_work_start": 0
+  },
+  "export_alignment": {
+    "created_at": "2024-01-08T11:41:16Z",
+    "source_created_utc_floor_seconds_matches_export": true,
+    "work_start_exact_match": true
+  }
+}

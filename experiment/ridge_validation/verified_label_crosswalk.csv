@@ -1,0 +1,30 @@
+partition,field,verified_label,normalized_label,n
+Train,task_type,Task,Task,271
+Train,task_type,Technical task,Technical task,238
+Train,task_type,Improvement,Improvement,201
+Train,task_type,Bug Fix,Bug Fix,197
+Train,task_type,Sub-task,Sub-task,37
+Train,task_type,Feature Development,Feature Development,15
+Train,task_type,Dependency,Dependency,6
+Train,task_type,Story,Story,5
+Train,task_type,Documentation,Documentation,4
+Train,task_type,Epic,Epic,3
+Train,task_type,Test,Test,3
+Train,Priority,Normal,Normal,664
+Train,Priority,Low,Low,258
+Train,Priority,Lowest,Lowest,39
+Train,Priority,High,High,14
+Train,Priority,Highest,Highest,5
+Validation,task_type,Improvement,Improvement,53
+Validation,task_type,Bug Fix,Bug Fix,52
+Validation,task_type,Task,Task,50
+Validation,task_type,Technical task,Technical task,21
+Validation,task_type,Sub-task,Sub-task,19
+Validation,task_type,Feature Development,Feature Development,5
+Validation,task_type,Test,Test,3
+Validation,task_type,Wish,Wish,1
+Validation,task_type,Documentation,Documentation,1
+Validation,Priority,Normal,Normal,151
+Validation,Priority,Low,Low,41
+Validation,Priority,Lowest,Lowest,8
+Validation,Priority,High,High,5

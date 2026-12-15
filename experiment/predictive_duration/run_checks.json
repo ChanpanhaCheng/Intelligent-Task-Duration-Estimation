@@ -1,0 +1,22 @@
+{
+  "protected_rows_scored": 0,
+  "prior_baseline_replay": [
+    "PD-E0",
+    "PD-E1",
+    "PD-E2",
+    "PD-E3"
+  ],
+  "calibration": {
+    "outer_cutoff": "2025-12-09T15:21:45.567000+00:00",
+    "proper_cutoff": "2025-05-11T08:15:05.545000+00:00",
+    "proper_n": 722,
+    "calibration_n": 245,
+    "maturity_gap_n": 13,
+    "max_proper_resolved": "2025-05-10T15:29:58.348000+00:00",
+    "max_calibration_resolved": "2025-12-09T08:19:36.867000+00:00"
+  },
+  "label_maturity_checked": true,
+  "validation_n": 205,
+  "validation_tail_n": 13,
+  "source_cohort_status": "verified C-Subset only"
+}

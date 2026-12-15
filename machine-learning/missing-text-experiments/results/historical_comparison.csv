@@ -1,0 +1,5 @@
+predictor,mae_days,evaluation,prior_test_keys_verified,prior_test_labels_verified
+Prior tuned XGBoost,5.771034824736843,Published historical test,True,True
+Prior refit training median,5.679396943609023,Published historical test,True,True
+Selected model,5.71020314188014,Current historical test,True,True
+Refit training median,5.679396943609023,Current historical test,True,True

@@ -1,0 +1,7 @@
+phase,carried,mean_cv_mae,train_long_descriptions,truncation_anchor,selected_extra_groups
+Text cleaning and lexical search,T10,6.235361260518612,,,
+Frozen MiniLM,M05s,6.287704809893519,87.0,M00,
+Feature fusion and weights,E6,6.225963587072545,,,
+"Complexity, structure and history",E11,,,,
+As-of similarity and selected groups,N-lexical-20,6.338724107453008,,,[]
+Target treatment and regression families,Q1,6.218126144141529,,,

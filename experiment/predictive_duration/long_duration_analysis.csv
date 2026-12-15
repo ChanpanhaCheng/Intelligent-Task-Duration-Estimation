@@ -1,0 +1,251 @@
+segment,feature,value,n,share,mean,median,p90
+0–1,task_type,Bug Fix,27,0.2523364485981308,,,
+0–1,task_type,Improvement,25,0.2336448598130841,,,
+0–1,task_type,Task,24,0.22429906542056074,,,
+0–1,task_type,Sub-task,14,0.1308411214953271,,,
+0–1,task_type,Technical task,11,0.102803738317757,,,
+0–1,task_type,Feature Development,3,0.028037383177570093,,,
+0–1,task_type,Test,2,0.018691588785046728,,,
+0–1,task_type,Documentation,1,0.009345794392523364,,,
+0–1,priority,Normal,76,0.7102803738317757,,,
+0–1,priority,Low,24,0.22429906542056074,,,
+0–1,priority,Lowest,5,0.04672897196261682,,,
+0–1,priority,High,2,0.018691588785046728,,,
+0–1,project,apache_jackrabbit_oak,50,0.4672897196261682,,,
+0–1,project,apache_sling,30,0.2803738317757009,,,
+0–1,project,apache_ofbiz,18,0.16822429906542055,,,
+0–1,project,apache_myfaces,6,0.056074766355140186,,,
+0–1,project,apache_tapestry,2,0.018691588785046728,,,
+0–1,project,apache_struts,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:8cde856e3c38eb900f9fd16f19ed80f995fcb99168990d0787e7cb4f854b75ca,28,0.2616822429906542,,,
+0–1,assignee_pseudonym,Unknown assignment,20,0.18691588785046728,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:80b537dd247584931dfbea7c1cb41b27a06050037b8c5b0ce41e0fc12592f6f0,9,0.08411214953271028,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:f0593672b8a7116d2c4fd61dfca8430d7c8791a8ab02d028bea35702f6aa96a7,9,0.08411214953271028,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:07bee6beb8e8732647ddf4825435bd553858f651c172daf53da0ce5c84f198f3,8,0.07476635514018691,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:1b7c967908e0656aac95d3dbb6b68a3788fd8cdf9af840c5e6bb41c45538941a,6,0.056074766355140186,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:445d8cd20a857c510f0267fa5e1cddbc365007a402a46b0faec10ab7426f8922,6,0.056074766355140186,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:58de7e3530698db2dd2154ed85ded17856466f8498255a5be6acdc7afb9edd2a,4,0.037383177570093455,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:66cd5e2e5d3f0899d957bd0fab30982aa74d6cd00aa07a2dcc39c14f7c6486b7,4,0.037383177570093455,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:a37624bfa9a33f5de85d5895cffd37b99bbde7be305bd9cf023822baf7053188,2,0.018691588785046728,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:db3cd7958cf039f8e2a9be19fd702e1d540e4d5bc6ca22c777e6572b17a04b21,2,0.018691588785046728,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:f7e110d236ca78b9c6016d280a1d0b32092c584c615224deff6f071cf8306410,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:11ace7ada8507d8fe4aa3148c90e161ec73fecac239a8010a44351cd00ca758d,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:a01ddb1d835c3388db6a57a0c85b82d6e5a515853d6faee0f4b8f33511849e7f,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:6f24d8658f83af607c24151950d449d42577f32167a0e83fbb0e01b5adcf8dd5,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:06d91536bd8545f75b31ba378d4dc9366812e06a503bf3f0e738002c8058a831,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:78f33f74955a3f27729915536c1324fe612cd8ff3ba29795cff887f109ee4b86,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:0740072a316da0810a50631d1474a92292a153c0a5e4fe5bdebc7add4b9cb69b,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:c4788e2d8f77be3f44b58f6ab2044b8f0ec7c2cc1a074eda36505049291d2497,1,0.009345794392523364,,,
+0–1,assignee_pseudonym,jira-phase3-hmac:f1c52813e2a691b9bf49ee88cc3c0a9f4d92abe7e8c84f39b286603e8974507b,1,0.009345794392523364,,,
+0–1,assignment_evidence,Verified assignee,87,0.8130841121495327,,,
+0–1,assignment_evidence,Unknown assignment,20,0.18691588785046728,,,
+0–1,description_status,Present,81,0.7570093457943925,,,
+0–1,description_status,Verified blank,26,0.24299065420560748,,,
+0–1,complexity_field,Text proxies only; no verified dedicated complexity field,107,1.0,,,
+0–1,dependency_field,Unavailable,107,1.0,,,
+0–1,title_word_count,,107,,7.0,6.0,11.0
+0–1,description_word_count,,107,,64.13084112149532,38.0,150.8
+0–1,title_character_count,,107,,53.77570093457944,46.0,87.20000000000002
+0–1,description_character_count,,107,,694.2523364485982,300.0,1348.2000000000014
+0–1,sentence_count,,107,,2.925233644859813,2.0,6.0
+0–1,unique_word_count,,107,,41.83177570093458,33.0,97.40000000000003
+0–1,technical_term_count,,107,,14.242990654205608,4.0,31.400000000000006
+0–1,code_block_count,,107,,0.08411214953271028,0.0,0.0
+0–1,code_line_count,,107,,0.9345794392523364,0.0,0.0
+0–1,url_count,,107,,0.35514018691588783,0.0,1.0
+0–1,error_code_count,,107,,0.6074766355140186,0.0,3.0
+0–1,checklist_item_count,,107,,0.0,0.0,0.0
+0–1,bullet_point_count,,107,,1.0654205607476634,0.0,5.400000000000006
+0–1,requirement_count,,107,,0.22429906542056074,0.0,0.0
+0–1,acceptance_criteria_count,,107,,0.14953271028037382,0.0,1.0
+0–1,has_description,,107,,0.7570093457943925,1.0,1.0
+0–1,has_code,,107,,0.18691588785046728,0.0,1.0
+0–1,has_error_message,,107,,0.205607476635514,0.0,1.0
+0–1,creation_to_start_days,,107,,25.162509702319145,0.0563559375,33.649682731481576
+>1–3,task_type,Improvement,11,0.2972972972972973,,,
+>1–3,task_type,Task,11,0.2972972972972973,,,
+>1–3,task_type,Bug Fix,8,0.21621621621621623,,,
+>1–3,task_type,Technical task,4,0.10810810810810811,,,
+>1–3,task_type,Sub-task,2,0.05405405405405406,,,
+>1–3,task_type,Test,1,0.02702702702702703,,,
+>1–3,priority,Normal,28,0.7567567567567568,,,
+>1–3,priority,Low,7,0.1891891891891892,,,
+>1–3,priority,High,2,0.05405405405405406,,,
+>1–3,project,apache_jackrabbit_oak,25,0.6756756756756757,,,
+>1–3,project,apache_sling,9,0.24324324324324326,,,
+>1–3,project,apache_ofbiz,2,0.05405405405405406,,,
+>1–3,project,apache_struts,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:8cde856e3c38eb900f9fd16f19ed80f995fcb99168990d0787e7cb4f854b75ca,14,0.3783783783783784,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:f0593672b8a7116d2c4fd61dfca8430d7c8791a8ab02d028bea35702f6aa96a7,8,0.21621621621621623,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:80b537dd247584931dfbea7c1cb41b27a06050037b8c5b0ce41e0fc12592f6f0,3,0.08108108108108109,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:c4788e2d8f77be3f44b58f6ab2044b8f0ec7c2cc1a074eda36505049291d2497,3,0.08108108108108109,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:445d8cd20a857c510f0267fa5e1cddbc365007a402a46b0faec10ab7426f8922,2,0.05405405405405406,,,
+>1–3,assignee_pseudonym,Unknown assignment,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:713332d3ed5bdf79283fbd11d361fa3d717833e963dc8f156d9f8db3f242fe1d,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:66cd5e2e5d3f0899d957bd0fab30982aa74d6cd00aa07a2dcc39c14f7c6486b7,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:07bee6beb8e8732647ddf4825435bd553858f651c172daf53da0ce5c84f198f3,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:6f24d8658f83af607c24151950d449d42577f32167a0e83fbb0e01b5adcf8dd5,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:1b7c967908e0656aac95d3dbb6b68a3788fd8cdf9af840c5e6bb41c45538941a,1,0.02702702702702703,,,
+>1–3,assignee_pseudonym,jira-phase3-hmac:14217c4fa5288826f6155378a9fd39bfa27261a062e759e98bd983d72d54e48a,1,0.02702702702702703,,,
+>1–3,assignment_evidence,Verified assignee,36,0.972972972972973,,,
+>1–3,assignment_evidence,Unknown assignment,1,0.02702702702702703,,,
+>1–3,description_status,Present,20,0.5405405405405406,,,
+>1–3,description_status,Verified blank,17,0.4594594594594595,,,
+>1–3,complexity_field,Text proxies only; no verified dedicated complexity field,37,1.0,,,
+>1–3,dependency_field,Unavailable,37,1.0,,,
+>1–3,title_word_count,,37,,7.621621621621622,7.0,11.0
+>1–3,description_word_count,,37,,44.67567567567568,14.0,137.19999999999996
+>1–3,title_character_count,,37,,59.729729729729726,56.0,87.6
+>1–3,description_character_count,,37,,457.3783783783784,147.0,1350.5999999999995
+>1–3,sentence_count,,37,,2.5135135135135136,1.0,5.199999999999996
+>1–3,unique_word_count,,37,,34.13513513513514,19.0,101.8
+>1–3,technical_term_count,,37,,10.297297297297296,2.0,26.19999999999998
+>1–3,code_block_count,,37,,0.10810810810810811,0.0,0.0
+>1–3,code_line_count,,37,,0.2702702702702703,0.0,0.0
+>1–3,url_count,,37,,0.6216216216216216,0.0,1.0
+>1–3,error_code_count,,37,,0.24324324324324326,0.0,1.0
+>1–3,checklist_item_count,,37,,0.0,0.0,0.0
+>1–3,bullet_point_count,,37,,1.0810810810810811,0.0,5.399999999999999
+>1–3,requirement_count,,37,,0.10810810810810811,0.0,0.3999999999999986
+>1–3,acceptance_criteria_count,,37,,0.13513513513513514,0.0,1.0
+>1–3,has_description,,37,,0.5405405405405406,1.0,1.0
+>1–3,has_code,,37,,0.16216216216216217,0.0,1.0
+>1–3,has_error_message,,37,,0.13513513513513514,0.0,1.0
+>1–3,creation_to_start_days,,37,,1.201498664914915,0.0008682523148148148,0.8637953240740739
+>3–7,task_type,Task,10,0.43478260869565216,,,
+>3–7,task_type,Bug Fix,6,0.2608695652173913,,,
+>3–7,task_type,Improvement,4,0.17391304347826086,,,
+>3–7,task_type,Technical task,3,0.13043478260869565,,,
+>3–7,priority,Normal,18,0.782608695652174,,,
+>3–7,priority,Low,4,0.17391304347826086,,,
+>3–7,priority,Lowest,1,0.043478260869565216,,,
+>3–7,project,apache_jackrabbit_oak,16,0.6956521739130435,,,
+>3–7,project,apache_sling,5,0.21739130434782608,,,
+>3–7,project,apache_struts,2,0.08695652173913043,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:8cde856e3c38eb900f9fd16f19ed80f995fcb99168990d0787e7cb4f854b75ca,6,0.2608695652173913,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:f0593672b8a7116d2c4fd61dfca8430d7c8791a8ab02d028bea35702f6aa96a7,5,0.21739130434782608,,,
+>3–7,assignee_pseudonym,Unknown assignment,3,0.13043478260869565,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:66cd5e2e5d3f0899d957bd0fab30982aa74d6cd00aa07a2dcc39c14f7c6486b7,3,0.13043478260869565,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:11ace7ada8507d8fe4aa3148c90e161ec73fecac239a8010a44351cd00ca758d,2,0.08695652173913043,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:1b7c967908e0656aac95d3dbb6b68a3788fd8cdf9af840c5e6bb41c45538941a,1,0.043478260869565216,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:80b537dd247584931dfbea7c1cb41b27a06050037b8c5b0ce41e0fc12592f6f0,1,0.043478260869565216,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:6f24d8658f83af607c24151950d449d42577f32167a0e83fbb0e01b5adcf8dd5,1,0.043478260869565216,,,
+>3–7,assignee_pseudonym,jira-phase3-hmac:58de7e3530698db2dd2154ed85ded17856466f8498255a5be6acdc7afb9edd2a,1,0.043478260869565216,,,
+>3–7,assignment_evidence,Verified assignee,20,0.8695652173913043,,,
+>3–7,assignment_evidence,Unknown assignment,3,0.13043478260869565,,,
+>3–7,description_status,Verified blank,14,0.6086956521739131,,,
+>3–7,description_status,Present,9,0.391304347826087,,,
+>3–7,complexity_field,Text proxies only; no verified dedicated complexity field,23,1.0,,,
+>3–7,dependency_field,Unavailable,23,1.0,,,
+>3–7,title_word_count,,23,,7.304347826086956,7.0,11.8
+>3–7,description_word_count,,23,,18.782608695652176,0.0,52.8
+>3–7,title_character_count,,23,,57.608695652173914,61.0,85.0
+>3–7,description_character_count,,23,,145.65217391304347,0.0,354.0
+>3–7,sentence_count,,23,,1.3478260869565217,1.0,2.0
+>3–7,unique_word_count,,23,,20.73913043478261,10.0,47.400000000000006
+>3–7,technical_term_count,,23,,3.4347826086956523,1.0,8.0
+>3–7,code_block_count,,23,,0.0,0.0,0.0
+>3–7,code_line_count,,23,,0.0,0.0,0.0
+>3–7,url_count,,23,,0.08695652173913043,0.0,0.0
+>3–7,error_code_count,,23,,0.08695652173913043,0.0,0.0
+>3–7,checklist_item_count,,23,,0.0,0.0,0.0
+>3–7,bullet_point_count,,23,,0.8695652173913043,0.0,3.8000000000000007
+>3–7,requirement_count,,23,,0.0,0.0,0.0
+>3–7,acceptance_criteria_count,,23,,0.0,0.0,0.0
+>3–7,has_description,,23,,0.391304347826087,0.0,1.0
+>3–7,has_code,,23,,0.13043478260869565,0.0,0.8000000000000007
+>3–7,has_error_message,,23,,0.043478260869565216,0.0,0.0
+>3–7,creation_to_start_days,,23,,6.4615071266103055,0.0016387615740740742,2.0858558680555555
+>7–20,task_type,Bug Fix,7,0.28,,,
+>7–20,task_type,Improvement,7,0.28,,,
+>7–20,task_type,Task,5,0.2,,,
+>7–20,task_type,Sub-task,3,0.12,,,
+>7–20,task_type,Technical task,1,0.04,,,
+>7–20,task_type,Wish,1,0.04,,,
+>7–20,task_type,Feature Development,1,0.04,,,
+>7–20,priority,Normal,18,0.72,,,
+>7–20,priority,Low,4,0.16,,,
+>7–20,priority,Lowest,2,0.08,,,
+>7–20,priority,High,1,0.04,,,
+>7–20,project,apache_jackrabbit_oak,10,0.4,,,
+>7–20,project,apache_struts,6,0.24,,,
+>7–20,project,apache_sling,6,0.24,,,
+>7–20,project,apache_ofbiz,3,0.12,,,
+>7–20,assignee_pseudonym,Unknown assignment,6,0.24,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:f0593672b8a7116d2c4fd61dfca8430d7c8791a8ab02d028bea35702f6aa96a7,4,0.16,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:6f24d8658f83af607c24151950d449d42577f32167a0e83fbb0e01b5adcf8dd5,3,0.12,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:1b7c967908e0656aac95d3dbb6b68a3788fd8cdf9af840c5e6bb41c45538941a,3,0.12,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:58de7e3530698db2dd2154ed85ded17856466f8498255a5be6acdc7afb9edd2a,3,0.12,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:8cde856e3c38eb900f9fd16f19ed80f995fcb99168990d0787e7cb4f854b75ca,3,0.12,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:80b537dd247584931dfbea7c1cb41b27a06050037b8c5b0ce41e0fc12592f6f0,2,0.08,,,
+>7–20,assignee_pseudonym,jira-phase3-hmac:db3cd7958cf039f8e2a9be19fd702e1d540e4d5bc6ca22c777e6572b17a04b21,1,0.04,,,
+>7–20,assignment_evidence,Verified assignee,19,0.76,,,
+>7–20,assignment_evidence,Unknown assignment,6,0.24,,,
+>7–20,description_status,Present,20,0.8,,,
+>7–20,description_status,Verified blank,5,0.2,,,
+>7–20,complexity_field,Text proxies only; no verified dedicated complexity field,25,1.0,,,
+>7–20,dependency_field,Unavailable,25,1.0,,,
+>7–20,title_word_count,,25,,7.68,7.0,13.200000000000003
+>7–20,description_word_count,,25,,109.16,82.0,256.8
+>7–20,title_character_count,,25,,59.64,57.0,95.4
+>7–20,description_character_count,,25,,1027.28,684.0,2484.2000000000003
+>7–20,sentence_count,,25,,4.88,3.0,13.0
+>7–20,unique_word_count,,25,,74.12,65.0,167.60000000000005
+>7–20,technical_term_count,,25,,16.68,7.0,44.00000000000001
+>7–20,code_block_count,,25,,0.08,0.0,0.0
+>7–20,code_line_count,,25,,0.24,0.0,0.0
+>7–20,url_count,,25,,0.4,0.0,1.6000000000000014
+>7–20,error_code_count,,25,,0.44,0.0,1.6000000000000014
+>7–20,checklist_item_count,,25,,0.0,0.0,0.0
+>7–20,bullet_point_count,,25,,3.2,0.0,9.0
+>7–20,requirement_count,,25,,0.16,0.0,0.6000000000000014
+>7–20,acceptance_criteria_count,,25,,0.28,0.0,1.0
+>7–20,has_description,,25,,0.8,1.0,1.0
+>7–20,has_code,,25,,0.28,0.0,1.0
+>7–20,has_error_message,,25,,0.2,0.0,1.0
+>7–20,creation_to_start_days,,25,,23.61771825462963,0.135170625,38.1357299467593
+>20,task_type,Improvement,6,0.46153846153846156,,,
+>20,task_type,Bug Fix,4,0.3076923076923077,,,
+>20,task_type,Technical task,2,0.15384615384615385,,,
+>20,task_type,Feature Development,1,0.07692307692307693,,,
+>20,priority,Normal,11,0.8461538461538461,,,
+>20,priority,Low,2,0.15384615384615385,,,
+>20,project,apache_jackrabbit_oak,5,0.38461538461538464,,,
+>20,project,apache_sling,4,0.3076923076923077,,,
+>20,project,apache_myfaces,2,0.15384615384615385,,,
+>20,project,apache_ofbiz,1,0.07692307692307693,,,
+>20,project,apache_struts,1,0.07692307692307693,,,
+>20,assignee_pseudonym,Unknown assignment,3,0.23076923076923078,,,
+>20,assignee_pseudonym,jira-phase3-hmac:8cde856e3c38eb900f9fd16f19ed80f995fcb99168990d0787e7cb4f854b75ca,3,0.23076923076923078,,,
+>20,assignee_pseudonym,jira-phase3-hmac:445d8cd20a857c510f0267fa5e1cddbc365007a402a46b0faec10ab7426f8922,1,0.07692307692307693,,,
+>20,assignee_pseudonym,jira-phase3-hmac:66cd5e2e5d3f0899d957bd0fab30982aa74d6cd00aa07a2dcc39c14f7c6486b7,1,0.07692307692307693,,,
+>20,assignee_pseudonym,jira-phase3-hmac:f7e110d236ca78b9c6016d280a1d0b32092c584c615224deff6f071cf8306410,1,0.07692307692307693,,,
+>20,assignee_pseudonym,jira-phase3-hmac:6f24d8658f83af607c24151950d449d42577f32167a0e83fbb0e01b5adcf8dd5,1,0.07692307692307693,,,
+>20,assignee_pseudonym,jira-phase3-hmac:c4788e2d8f77be3f44b58f6ab2044b8f0ec7c2cc1a074eda36505049291d2497,1,0.07692307692307693,,,
+>20,assignee_pseudonym,jira-phase3-hmac:58de7e3530698db2dd2154ed85ded17856466f8498255a5be6acdc7afb9edd2a,1,0.07692307692307693,,,
+>20,assignee_pseudonym,jira-phase3-hmac:1b7c967908e0656aac95d3dbb6b68a3788fd8cdf9af840c5e6bb41c45538941a,1,0.07692307692307693,,,
+>20,assignment_evidence,Verified assignee,10,0.7692307692307693,,,
+>20,assignment_evidence,Unknown assignment,3,0.23076923076923078,,,
+>20,description_status,Present,10,0.7692307692307693,,,
+>20,description_status,Verified blank,3,0.23076923076923078,,,
+>20,complexity_field,Text proxies only; no verified dedicated complexity field,13,1.0,,,
+>20,dependency_field,Unavailable,13,1.0,,,
+>20,title_word_count,,13,,7.923076923076923,8.0,14.0
+>20,description_word_count,,13,,69.0,53.0,171.80000000000004
+>20,title_character_count,,13,,55.53846153846154,52.0,97.4
+>20,description_character_count,,13,,523.4615384615385,304.0,998.4000000000002
+>20,sentence_count,,13,,3.3846153846153846,3.0,7.400000000000002
+>20,unique_word_count,,13,,50.38461538461539,48.0,98.00000000000003
+>20,technical_term_count,,13,,10.76923076923077,3.0,13.000000000000004
+>20,code_block_count,,13,,0.07692307692307693,0.0,0.0
+>20,code_line_count,,13,,0.15384615384615385,0.0,0.0
+>20,url_count,,13,,0.38461538461538464,0.0,1.0
+>20,error_code_count,,13,,1.0769230769230769,0.0,0.0
+>20,checklist_item_count,,13,,0.0,0.0,0.0
+>20,bullet_point_count,,13,,0.3076923076923077,0.0,1.6000000000000014
+>20,requirement_count,,13,,0.07692307692307693,0.0,0.0
+>20,acceptance_criteria_count,,13,,0.3076923076923077,0.0,1.0
+>20,has_description,,13,,0.7692307692307693,1.0,1.0
+>20,has_code,,13,,0.15384615384615385,0.0,0.8000000000000007
+>20,has_error_message,,13,,0.07692307692307693,0.0,0.0
+>20,creation_to_start_days,,13,,34.965233327991456,4.937814803240741,33.25437221296297

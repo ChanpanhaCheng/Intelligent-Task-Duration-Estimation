@@ -1,0 +1,14 @@
+{
+  "id": "B",
+  "name": "Retrospective snapshot features",
+  "role": "exploratory_audit_only",
+  "source": "existing modeling CSV issue snapshots with unknown as-of time",
+  "snapshot_fields": ["title", "Description", "task_type", "Priority"],
+  "numeric": ["start_day_of_week", "start_month", "is_weekend", "description_missing", "description_length"],
+  "categorical": ["task_type_standard", "priority_standard"],
+  "text": "combined_text",
+  "assignee_history": false,
+  "assumption": "Treat the exported snapshot as a work-start proxy for exploratory comparison. Later edits or workflow changes can leak information.",
+  "model_selection_eligible": false,
+  "final_test_eligible": false
+}

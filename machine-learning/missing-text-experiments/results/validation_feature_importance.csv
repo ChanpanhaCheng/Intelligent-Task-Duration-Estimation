@@ -1,0 +1,11 @@
+feature_group,mae_increase_days,shuffle_std_days
+MiniLM / combined_text,0.10744018812438072,0.020199510000628716
+TF-IDF / combined_text,0.08871975671841037,0.015225839107151638
+assignee_average_completion_days,0.008763237466856552,0.004323558187602242
+log_prior_completed_tasks,0.002246005946881624,0.005436438561204775
+task_type_standard,0.0006084945107391141,0.000790957546210957
+priority_standard,0.0,0.0
+average_source,0.0,0.0
+start_day_of_week,0.0,0.0
+is_weekend,0.0,0.0
+start_month,-0.0006367692570761196,0.0003737077403303324

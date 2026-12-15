@@ -1,0 +1,12 @@
+{
+  "id": "C",
+  "name": "Reconstructed historical features",
+  "role": "eligible_if_verified",
+  "source": "reviewed initial values and complete time-stamped revision chains",
+  "snapshot_fields": ["title", "Description", "task_type", "Priority"],
+  "numeric": ["start_day_of_week", "start_month", "is_weekend", "description_missing", "description_length"],
+  "categorical": ["task_type_standard", "priority_standard"],
+  "text": "combined_text",
+  "assignee_history": false,
+  "coverage_policy": "Require verification of every selected field for all mature development rows. Verified blank descriptions are supported."
+}

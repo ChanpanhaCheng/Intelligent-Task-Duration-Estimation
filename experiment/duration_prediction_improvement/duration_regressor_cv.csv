@@ -1,0 +1,61 @@
+fold,model,family,scale,cv_mae
+1,M1,Ridge,raw,8.820296683176412
+1,M1,Ridge,log1p,8.162539751547605
+1,M1,Random Forest,raw,8.640908618847893
+1,M1,Random Forest,log1p,7.986061291252467
+1,M1,Gradient Boosting Huber,raw,7.975390457801834
+1,M1,Gradient Boosting Huber,log1p,7.970485942580625
+1,M1,Gradient Boosting absolute,raw,8.001987732242286
+1,M1,Gradient Boosting absolute,log1p,7.985490879659033
+1,M1,XGBoost absolute,raw,8.02072478204952
+1,M1,XGBoost absolute,log1p,7.985926913759596
+1,M7,Quantile,raw,8.001989067902123
+1,M7,Quantile,log1p,7.985490879659033
+2,M1,Ridge,raw,11.180125316787663
+2,M1,Ridge,log1p,8.90684880993606
+2,M1,Random Forest,raw,11.540983472894757
+2,M1,Random Forest,log1p,8.832820646278698
+2,M1,Gradient Boosting Huber,raw,9.56659285132078
+2,M1,Gradient Boosting Huber,log1p,8.689751259215369
+2,M1,Gradient Boosting absolute,raw,8.633453273900264
+2,M1,Gradient Boosting absolute,log1p,8.638007955523364
+2,M1,XGBoost absolute,raw,8.592062752937512
+2,M1,XGBoost absolute,log1p,8.609482031195311
+2,M7,Quantile,raw,8.633453273900264
+2,M7,Quantile,log1p,8.638007955523364
+3,M1,Ridge,raw,9.927813335003844
+3,M1,Ridge,log1p,9.240146592388376
+3,M1,Random Forest,raw,12.831731117732968
+3,M1,Random Forest,log1p,9.397779088287423
+3,M1,Gradient Boosting Huber,raw,9.760477590082301
+3,M1,Gradient Boosting Huber,log1p,9.351239973260991
+3,M1,Gradient Boosting absolute,raw,9.251809124573127
+3,M1,Gradient Boosting absolute,log1p,9.32831248934835
+3,M1,XGBoost absolute,raw,9.266309401071808
+3,M1,XGBoost absolute,log1p,9.18086590834553
+3,M7,Quantile,raw,9.251809124573127
+3,M7,Quantile,log1p,9.32831248934835
+4,M1,Ridge,raw,8.461716887523023
+4,M1,Ridge,log1p,7.401303846682845
+4,M1,Random Forest,raw,9.166888424624032
+4,M1,Random Forest,log1p,7.346572158592084
+4,M1,Gradient Boosting Huber,raw,7.440584767663193
+4,M1,Gradient Boosting Huber,log1p,7.3587607490635465
+4,M1,Gradient Boosting absolute,raw,7.493110909809231
+4,M1,Gradient Boosting absolute,log1p,7.515041428143609
+4,M1,XGBoost absolute,raw,7.459323848836882
+4,M1,XGBoost absolute,log1p,7.493743584084686
+4,M7,Quantile,raw,7.493110909809231
+4,M7,Quantile,log1p,7.515041428143609
+5,M1,Ridge,raw,5.31163167212083
+5,M1,Ridge,log1p,4.550932203351664
+5,M1,Random Forest,raw,8.941851932958736
+5,M1,Random Forest,log1p,4.83770172878693
+5,M1,Gradient Boosting Huber,raw,5.4926282409000695
+5,M1,Gradient Boosting Huber,log1p,4.640654197339641
+5,M1,Gradient Boosting absolute,raw,4.427815524670295
+5,M1,Gradient Boosting absolute,log1p,4.4147797329681415
+5,M1,XGBoost absolute,raw,4.440443118274613
+5,M1,XGBoost absolute,log1p,4.431019474004111
+5,M7,Quantile,raw,4.427815524670295
+5,M7,Quantile,log1p,4.4147797329681415

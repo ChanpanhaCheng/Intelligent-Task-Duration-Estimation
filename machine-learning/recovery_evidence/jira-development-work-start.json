@@ -1,0 +1,289 @@
+{
+  "schema": "work-start-field-revisions-v1",
+  "issues": [
+    {
+      "issue_key": "OAK-10593",
+      "source_coverage": {
+        "source_url": "https://issues.apache.org/jira/rest/api/2/issue/OAK-10593?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+        "projection_sha256": "7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014",
+        "first_work_start": "oak-10593-jira-projection.json#/first_work_start (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+        "creation_join": "oak-10593-jira-projection.json#/export_alignment (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+      },
+      "fields": {
+        "title": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "Upgrade jackson-databind dependency to 2.16.1",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/summary (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "Description": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": null,
+            "evidence": "oak-10593-jira-projection.json#/snapshot/description (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "task_type": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "Task",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/issuetype (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "Priority": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "Normal",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/priority (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "assignee_id": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "jira-sha256:1ea16cdc70b6f136f585552cb95ef419d3d21847fd3e71ffe4797cdcdfe306f8",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/assignee_pseudonym (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        }
+      },
+      "work_start_at": "2024-01-05T09:42:12.290Z",
+      "work_start_evidence": "oak-10593-jira-projection.json#/first_work_start (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+    },
+    {
+      "issue_key": "SLING-12221",
+      "source_coverage": {
+        "source_url": "https://issues.apache.org/jira/rest/api/2/issue/SLING-12221?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+        "projection_sha256": "3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352",
+        "first_work_start": "sling-12221-jira-projection.json#/first_work_start (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)",
+        "creation_join": "sling-12221-jira-projection.json#/export_alignment (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+      },
+      "fields": {
+        "title": {
+          "created_at": "2024-01-08T11:41:16.363Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:27:37.755Z",
+          "coverage_evidence": "sling-12221-jira-projection.json#/changelog (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)",
+          "initial": {
+            "value": "Upgrade grahpql-java version to 20.3",
+            "evidence": "sling-12221-jira-projection.json#/snapshot/summary (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+          },
+          "changes": []
+        },
+        "task_type": {
+          "created_at": "2024-01-08T11:41:16.363Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:27:37.755Z",
+          "coverage_evidence": "sling-12221-jira-projection.json#/changelog (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)",
+          "initial": {
+            "value": "Bug Fix",
+            "evidence": "sling-12221-jira-projection.json#/snapshot/issuetype (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+          },
+          "changes": []
+        },
+        "Priority": {
+          "created_at": "2024-01-08T11:41:16.363Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:27:37.755Z",
+          "coverage_evidence": "sling-12221-jira-projection.json#/changelog (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)",
+          "initial": {
+            "value": "Low",
+            "evidence": "sling-12221-jira-projection.json#/snapshot/priority (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+          },
+          "changes": []
+        },
+        "assignee_id": {
+          "created_at": "2024-01-08T11:41:16.363Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:27:37.755Z",
+          "coverage_evidence": "sling-12221-jira-projection.json#/changelog (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)",
+          "initial": {
+            "value": null,
+            "evidence": "sling-12221-jira-projection.json#/changelog/field_changes/1 (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+          },
+          "changes": [
+            {
+              "at": "2024-01-08T13:58:34.722Z",
+              "value": "jira-sha256:5e96cc47ce90b81118bc716d508a39ef8f5596588e77f3b87a1335fbd14873c3",
+              "evidence": "sling-12221-jira-projection.json#/changelog/field_changes/1 (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+            }
+          ]
+        },
+        "Description": {
+          "created_at": "2024-01-08T11:41:16.363Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:27:37.755Z",
+          "coverage_evidence": "sling-12221-jira-projection.json#/changelog (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)",
+          "as_of_description_digest": {
+            "sha256": "6a6312519fc1f730fa82aecee4b8b14a466dad25a4c3c2f31fee1964e63672b3",
+            "last_change_at": "2024-01-08T13:54:06.978Z",
+            "evidence": "sling-12221-jira-projection.json#/snapshot/description_sha256_utf8 (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+          }
+        }
+      },
+      "work_start_at": "2024-01-08T14:52:40.159Z",
+      "work_start_evidence": "sling-12221-jira-projection.json#/first_work_start (sha256:3c75533d468ae0f3ab5665c4ee391e1bf5a153b2993cb75994d5d444a351d352)"
+    },
+    {
+      "issue_key": "WW-5388",
+      "source_coverage": {
+        "source_url": "https://issues.apache.org/jira/rest/api/2/issue/WW-5388?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+        "projection_sha256": "5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe",
+        "first_work_start": "ww-5388-jira-projection.json#/first_work_start (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)",
+        "creation_join": "ww-5388-jira-projection.json#/export_alignment (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+      },
+      "fields": {
+        "title": {
+          "created_at": "2024-01-24T08:00:32.849Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:09.944Z",
+          "coverage_evidence": "ww-5388-jira-projection.json#/changelog (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)",
+          "initial": {
+            "value": "Upgrade Commons Fileupload to FileUpload Jakarta Servlet 6",
+            "evidence": "ww-5388-jira-projection.json#/snapshot/summary (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+          },
+          "changes": []
+        },
+        "task_type": {
+          "created_at": "2024-01-24T08:00:32.849Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:09.944Z",
+          "coverage_evidence": "ww-5388-jira-projection.json#/changelog (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)",
+          "initial": {
+            "value": "Improvement",
+            "evidence": "ww-5388-jira-projection.json#/snapshot/issuetype (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+          },
+          "changes": []
+        },
+        "Priority": {
+          "created_at": "2024-01-24T08:00:32.849Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:09.944Z",
+          "coverage_evidence": "ww-5388-jira-projection.json#/changelog (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)",
+          "initial": {
+            "value": "Normal",
+            "evidence": "ww-5388-jira-projection.json#/snapshot/priority (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+          },
+          "changes": []
+        },
+        "assignee_id": {
+          "created_at": "2024-01-24T08:00:32.849Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:09.944Z",
+          "coverage_evidence": "ww-5388-jira-projection.json#/changelog (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)",
+          "initial": {
+            "value": null,
+            "evidence": "ww-5388-jira-projection.json#/changelog/field_changes/0 (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+          },
+          "changes": [
+            {
+              "at": "2024-01-24T08:10:49.592Z",
+              "value": "jira-sha256:6024686cffde6079c77687f449e453e884e8bd4999d04a76706c3d56cbabf5db",
+              "evidence": "ww-5388-jira-projection.json#/changelog/field_changes/0 (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+            }
+          ]
+        },
+        "Description": {
+          "created_at": "2024-01-24T08:00:32.849Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:09.944Z",
+          "coverage_evidence": "ww-5388-jira-projection.json#/changelog (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)",
+          "as_of_description_digest": {
+            "sha256": "2e1efe611b64fbaa86b6f3b53c08abd0d79dcfc54654f0d8b1d98042e5cfe977",
+            "last_change_at": null,
+            "evidence": "ww-5388-jira-projection.json#/snapshot/description_sha256_utf8 (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+          }
+        }
+      },
+      "work_start_at": "2024-01-24T08:10:51.312Z",
+      "work_start_evidence": "ww-5388-jira-projection.json#/first_work_start (sha256:5168fa0dfd5d0babee957edd2dfcf453f458d89f6adf053e6c8c6e99e973efbe)"
+    },
+    {
+      "issue_key": "OFBIZ-12881",
+      "source_coverage": {
+        "source_url": "https://issues.apache.org/jira/rest/api/2/issue/OFBIZ-12881?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+        "projection_sha256": "1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d",
+        "first_work_start": "ofbiz-12881-jira-projection.json#/first_work_start (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)",
+        "creation_join": "ofbiz-12881-jira-projection.json#/export_alignment (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+      },
+      "fields": {
+        "title": {
+          "created_at": "2024-01-26T08:03:15.058Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:11.513Z",
+          "coverage_evidence": "ofbiz-12881-jira-projection.json#/changelog (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)",
+          "initial": {
+            "value": "URL constructor is deprecated in Java 20",
+            "evidence": "ofbiz-12881-jira-projection.json#/snapshot/summary (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+          },
+          "changes": []
+        },
+        "task_type": {
+          "created_at": "2024-01-26T08:03:15.058Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:11.513Z",
+          "coverage_evidence": "ofbiz-12881-jira-projection.json#/changelog (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)",
+          "initial": {
+            "value": "Improvement",
+            "evidence": "ofbiz-12881-jira-projection.json#/snapshot/issuetype (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+          },
+          "changes": []
+        },
+        "Priority": {
+          "created_at": "2024-01-26T08:03:15.058Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:11.513Z",
+          "coverage_evidence": "ofbiz-12881-jira-projection.json#/changelog (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)",
+          "initial": {
+            "value": "Low",
+            "evidence": "ofbiz-12881-jira-projection.json#/snapshot/priority (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+          },
+          "changes": []
+        },
+        "assignee_id": {
+          "created_at": "2024-01-26T08:03:15.058Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:11.513Z",
+          "coverage_evidence": "ofbiz-12881-jira-projection.json#/changelog (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)",
+          "initial": {
+            "value": "jira-sha256:3a5f145644749618646b4cd415693cb78f21a6bbd5e80eb91fc84c528455d3f6",
+            "evidence": "ofbiz-12881-jira-projection.json#/snapshot/assignee_pseudonym (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+          },
+          "changes": []
+        },
+        "Description": {
+          "created_at": "2024-01-26T08:03:15.058Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:28:11.513Z",
+          "coverage_evidence": "ofbiz-12881-jira-projection.json#/changelog (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)",
+          "as_of_description_digest": {
+            "sha256": "b33c2c89700ee030e597729b164bcdc50ffe3a72810d2a368ba12a99b8abf4d5",
+            "last_change_at": null,
+            "evidence": "ofbiz-12881-jira-projection.json#/snapshot/description_sha256_utf8 (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+          }
+        }
+      },
+      "work_start_at": "2024-01-29T09:22:06.637Z",
+      "work_start_evidence": "ofbiz-12881-jira-projection.json#/first_work_start (sha256:1d9a5992df7d9cb1bfd4464c51ccd442f24fd599381c0daad959c9ec5164c63d)"
+    }
+  ]
+}

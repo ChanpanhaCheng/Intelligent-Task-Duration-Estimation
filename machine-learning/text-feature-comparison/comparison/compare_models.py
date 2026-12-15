@@ -77,6 +77,9 @@ def read_json(path):
 
 
 def compare(args):
+    from cohorts import archive_legacy_workflow
+
+    archive_legacy_workflow()
     paths = [args.minilm_results, args.hybrid_results]
     labels = ["MiniLM", "Hybrid"]
     runs = [read_json(path / "training.json") for path in paths]

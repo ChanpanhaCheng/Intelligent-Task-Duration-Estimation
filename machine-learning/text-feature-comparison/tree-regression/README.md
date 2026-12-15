@@ -1,5 +1,9 @@
 # Tree regression for task completion duration
 
+This study is archived. For current data preparation and the status of future experiments, see the [Phase 1 report](../../../PHASE_1_REPORT.md).
+
+The subsequent [model improvement experiment](../../model-improvement/README.md) preserves this run for comparison and adds chronological feature screening, matched loss tests, and a retrospective evaluation on the same test issues.
+
 The 12 experiments cross three regressors, two text representations, and the presence of structured features. See the [metrics table and plots](results/report.md), [full-precision metrics](results/metrics.csv), and [all candidate configurations and scores](results/configurations.json).
 
 ## Findings

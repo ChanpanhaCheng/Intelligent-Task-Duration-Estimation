@@ -1,0 +1,73 @@
+{
+  "schema": "work-start-field-revisions-v1",
+  "issues": [
+    {
+      "issue_key": "OAK-10593",
+      "source_coverage": {
+        "source_url": "https://issues.apache.org/jira/rest/api/2/issue/OAK-10593?expand=changelog&fields=summary,description,issuetype,priority,assignee,created",
+        "projection_sha256": "7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014",
+        "first_work_start": "oak-10593-jira-projection.json#/first_work_start (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+        "creation_join": "oak-10593-jira-projection.json#/export_alignment (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+      },
+      "fields": {
+        "title": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "Upgrade jackson-databind dependency to 2.16.1",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/summary (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "Description": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": null,
+            "evidence": "oak-10593-jira-projection.json#/snapshot/description (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "task_type": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "Task",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/issuetype (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "Priority": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "Normal",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/priority (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        },
+        "assignee_id": {
+          "created_at": "2024-01-05T09:42:01.477Z",
+          "created_at_precision": "source_milliseconds_export_seconds_floor",
+          "covered_through": "2026-12-12T09:26:12.681Z",
+          "coverage_evidence": "oak-10593-jira-projection.json#/changelog (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)",
+          "initial": {
+            "value": "jira-sha256:1ea16cdc70b6f136f585552cb95ef419d3d21847fd3e71ffe4797cdcdfe306f8",
+            "evidence": "oak-10593-jira-projection.json#/snapshot/assignee_pseudonym (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+          },
+          "changes": []
+        }
+      },
+      "work_start_at": "2024-01-05T09:42:12.290Z",
+      "work_start_evidence": "oak-10593-jira-projection.json#/first_work_start (sha256:7bce12b127acc557149552c6dd75bc86974efba950277c25f7ce1e7192a14014)"
+    }
+  ]
+}

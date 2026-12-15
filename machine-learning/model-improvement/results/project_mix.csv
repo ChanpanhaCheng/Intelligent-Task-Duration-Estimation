@@ -1,0 +1,8 @@
+project_id,test,train,val
+apache_jackrabbit_oak,130,774,129
+apache_myfaces,2,20,11
+apache_ofbiz,11,73,26
+apache_sling,36,300,71
+apache_struts,83,42,12
+apache_tapestry,4,10,2
+gitlab_frontend,0,3,0

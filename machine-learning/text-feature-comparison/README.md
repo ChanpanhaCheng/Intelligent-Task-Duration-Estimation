@@ -1,5 +1,9 @@
 # MiniLM and hybrid text features for task duration
 
+This study is archived. For current data preparation and the status of future experiments, see the [Phase 1 report](../../PHASE_1_REPORT.md).
+
+The subsequent [model improvement experiment](../model-improvement/README.md) preserves this run for comparison and adds chronological feature screening, matched loss tests, and a retrospective evaluation on the same test issues.
+
 Does adding TF-IDF to frozen MiniLM embeddings reduce validation mean absolute error for predicting software task duration? Both experiments use Ridge regression, the same structured inputs, the same rows, and the same validation procedure.
 
 ## Dataset and prediction time
