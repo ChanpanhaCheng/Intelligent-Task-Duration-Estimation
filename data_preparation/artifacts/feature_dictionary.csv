@@ -1,0 +1,39 @@
+feature_name,group,dtype,availability_timing,provenance_status,leakage_and_fallback_policy,recommended_encoding
+issue_key,Identifier (excluded from X),string,At creation,Verified,Key/audit only; never feed into model matrix,Exclude from X
+created_at,Timestamp (audit only),"datetime64[ns, UTC]",At creation,Verified,Used only to derive days_created_to_prediction,Exclude raw timestamp
+prediction_at,Timestamp (prediction boundary),"datetime64[ns, UTC]",At work start,Verified,Chronological split & calendar feature anchor,Exclude raw timestamp
+resolved_at,Outcome timestamp (FORBIDDEN in X),"datetime64[ns, UTC]",After completion,Verified,Target & causal cutoff ONLY; NEVER use as input,FORBIDDEN in X
+project_id,Task feature (nominal),string,At creation,Verified from issue_key,No leakage,OneHotEncoder(handle_unknown='ignore')
+assignee_id,Task / developer feature (nominal),string,At work start (snapshot),Snapshot caveat (Config B),Global across projects (approved A3); unseen handled,OneHotEncoder(handle_unknown='ignore')
+task_type_standard,Task feature (nominal),string,At work start (snapshot),Snapshot caveat (Config B),Standardized canonical labels; unseen handled,OneHotEncoder(handle_unknown='ignore')
+priority_standard,Task feature (categorical),string,At work start (snapshot),Snapshot caveat (Config B),Standardized canonical labels,OneHotEncoder(handle_unknown='ignore')
+priority_ordinal,Task feature (ordinal),int64 (1..5),At work start (snapshot),Snapshot caveat (Config B),Meaningful rank Lowest=1..Highest=5,StandardScaler (fit on train only)
+title_clean,Text feature,string,At work start (snapshot),Snapshot caveat (Config B),Unicode/HTML normalized; technical tokens preserved,TF-IDF (fit train only) / MiniLM
+description_clean,Text feature,string,At work start (snapshot),Snapshot caveat (Config B),Empty string when blank; never injects 'missing',TF-IDF (fit train only) / MiniLM
+text_for_tfidf,Text feature (combined),string,At work start (snapshot),Snapshot caveat (Config B),Concatenated clean title + description,TF-IDF (fit train only)
+text_for_minilm,Text feature (structured template),string,At work start (snapshot),Snapshot caveat (Config B),'Title: ... Description: ...' for frozen MiniLM,Frozen all-MiniLM-L6-v2 encoder
+description_availability_status,Audit / metadata,string,At work start (snapshot),Snapshot caveat (Config B),snapshot_present vs snapshot_blank (no changelog),Audit / optional indicator
+title_length_words,Text length feature,int64,At work start (snapshot),Snapshot caveat (Config B),Word count of title_clean,StandardScaler (fit on train only)
+title_length_chars,Text length feature,int64,At work start (snapshot),Snapshot caveat (Config B),Character length of title_clean,StandardScaler (fit on train only)
+description_length_words,Text length feature,int64,At work start (snapshot),Snapshot caveat (Config B),Word count of description_clean (0 if blank),StandardScaler (fit on train only)
+description_length_chars,Text length feature,int64,At work start (snapshot),Snapshot caveat (Config B),Char length of description_clean (0 if blank),StandardScaler (fit on train only)
+has_description,Missingness indicator,int64 (0/1),At work start (snapshot),Snapshot caveat (Config B),1 if description_clean non-empty else 0,Pass-through / StandardScaler
+description_missing,Missingness indicator,int64 (0/1),At work start (snapshot),Snapshot caveat (Config B),1 if description_clean empty else 0,Pass-through / StandardScaler
+start_day_of_week,Time feature,int64 (0..6),At work start,Verified (UTC),Derived strictly from prediction_at,StandardScaler / cyclical / one-hot
+start_month,Time feature,int64 (1..12),At work start,Verified (UTC),Derived strictly from prediction_at,StandardScaler / cyclical / one-hot
+start_hour,Time feature,int64 (0..23),At work start,Verified (UTC),Derived strictly from prediction_at,StandardScaler / cyclical
+is_weekend,Time feature,int64 (0/1),At work start,Verified (UTC),1 if Saturday/Sunday UTC else 0,Pass-through / StandardScaler
+days_created_to_prediction,Time feature (wait time),float64,At work start,Verified (UTC),(prediction_at - created_at) / 86400; >= 0,StandardScaler (fit on train only)
+assignee_completed_tasks,Developer historical feature,int64,Prior to prediction_at,Global assignee_id (Config B),Strictly resolved_at < prediction_at & < cutoff; excl self,StandardScaler (fit on train only)
+assignee_task_type_completed_tasks,Developer historical feature,int64,Prior to prediction_at,Global assignee_id (Config B),"Strictly prior count for (assignee_id, task_type)",StandardScaler (fit on train only)
+assignee_mean_duration,Developer historical feature,float64,Prior to prediction_at,Global assignee_id (Config B),Causal mean; fallback >=3 dev -> type -> proj -> global,MedianImputer + StandardScaler (train-only)
+assignee_median_duration,Developer historical feature,float64,Prior to prediction_at,Global assignee_id (Config B),Causal median; fallback >=3 dev -> type -> proj -> global,MedianImputer + StandardScaler (train-only)
+assignee_std_duration,Developer historical feature,float64,Prior to prediction_at,Global assignee_id (Config B),Causal sample std; fallback >=2 global,MedianImputer + StandardScaler (train-only)
+assignee_recent_mean_duration,Developer historical feature,float64,Prior to prediction_at,Global assignee_id (Config B),Causal mean over last K=5 prior tasks (same fallback),MedianImputer + StandardScaler (train-only)
+assignee_recent_median_duration,Developer historical feature,float64,Prior to prediction_at,Global assignee_id (Config B),Causal median over last K=5 prior tasks (same fallback),MedianImputer + StandardScaler (train-only)
+assignee_task_type_median,Developer historical feature,float64,Prior to prediction_at,Global assignee_id (Config B),"Causal median for (assignee, task_type) with fallback",MedianImputer + StandardScaler (train-only)
+assignee_history_source,Developer history metadata,string,Prior to prediction_at,Verified causal provenance,Records exact fallback level used,OneHotEncoder(handle_unknown='ignore')
+assignee_task_type_source,Developer history metadata,string,Prior to prediction_at,Verified causal provenance,Records exact fallback level for dev x type median,Audit / optional OneHotEncoder
+assignee_current_workload,EXCLUDED (audited),N/A,Not reliably reconstructable,Excluded,Completed-only + prior IQR-filtered CSV misses concurrent open tasks,Excluded from feature matrix
+actual_completion_duration_days,Primary Target,float64,After completion,Verified from timestamps,(resolved_at - prediction_at).total_seconds() / 86400,Primary regression label
+target_log1p,Optional Target Transform,float64,After completion,Verified,log1p(actual_completion_duration_days); invert with expm1,Optional transformed label
