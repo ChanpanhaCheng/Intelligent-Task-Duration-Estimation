@@ -12,11 +12,10 @@ import { InfoTooltip } from './InfoTooltip';
 
 interface ForecastCardProps {
   forecast: DurationForecast | null;
-  selectedTask: TrackedTask | null;
-  storageAvailable: boolean;
-  isUnsavedDraft: boolean;
+  selectedTask?: TrackedTask;
+  isSubmitting?: boolean;
   showDetails?: boolean;
-  onLogCurrentForecast: () => void;
+  onLogCurrentForecast?: () => void;
 }
 
 /**
@@ -34,8 +33,7 @@ function toLogPercent(days: number, maxAxisDays: number): number {
 export function ForecastCard({
   forecast,
   selectedTask,
-  storageAvailable,
-  isUnsavedDraft,
+  isSubmitting = false,
   showDetails = true,
   onLogCurrentForecast,
 }: ForecastCardProps) {
@@ -47,10 +45,10 @@ export function ForecastCard({
       >
         <div className="px-6 py-4 border-b border-slate-200">
           <h2 id="forecast-card-heading" className="text-base font-semibold text-slate-900">
-            Time Estimate &amp; Risk Outlook
+            Time Estimate
           </h2>
           <p className="text-xs text-slate-600 mt-0.5">
-            Estimate a task on the left or click any tracked row below to view its timeline.
+            Your estimated duration, expected finish date and likely range will appear here.
           </p>
         </div>
 
@@ -58,10 +56,9 @@ export function ForecastCard({
           <div className="w-11 h-11 rounded-lg bg-teal-50 border border-teal-200/70 flex items-center justify-center text-teal-700 mb-3">
             <CalendarClock className="w-5 h-5" aria-hidden="true" />
           </div>
-          <p className="text-sm font-semibold text-slate-900">No task selected yet</p>
+          <p className="text-sm font-semibold text-slate-900">Ready to estimate</p>
           <p className="text-xs text-slate-600 mt-1 max-w-sm">
-            Enter a task title on the left and click &ldquo;Estimate Time Needed&rdquo; to see how
-            long it may take and what could slow it down.
+            Enter a task title and select &ldquo;Estimate Time Needed&rdquo;.
           </p>
         </div>
 
@@ -122,9 +119,10 @@ export function ForecastCard({
         </div>
 
         <div className="shrink-0">
-          {isUnsavedDraft ? (
+          {onLogCurrentForecast ? (
             <button
               type="button"
+              disabled={isSubmitting}
               onClick={onLogCurrentForecast}
               className="text-xs font-medium text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3 py-1.5 rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             >

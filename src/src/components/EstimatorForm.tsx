@@ -2,12 +2,14 @@ import React, { useMemo } from 'react';
 import { PlusCircle, RotateCcw, Calculator } from 'lucide-react';
 import {
   PRIORITIES,
+  PROJECTS,
   TASK_TYPES,
   formatDuration,
   formatUtcDateShort,
   formatUtcTimestampAmPm,
   fromUtcDatetimeLocalValue,
   type AssigneeSummary,
+  type ProjectName,
   type TaskPriority,
   type TaskType,
   type WorkStartInput,
@@ -37,6 +39,8 @@ interface EstimatorFormProps {
   assignees: AssigneeSummary[];
   taskTypeOptions?: TaskType[];
   priorityOptions?: TaskPriority[];
+  projectOptions?: ProjectName[];
+  isSaving: boolean;
   isSubmitting?: boolean;
   onChange: (next: WorkStartInput) => void;
   onEstimate: () => void;
@@ -51,6 +55,8 @@ export function EstimatorForm({
   assignees,
   taskTypeOptions,
   priorityOptions,
+  projectOptions,
+  isSaving,
   isSubmitting = false,
   onChange,
   onEstimate,
@@ -75,6 +81,7 @@ export function EstimatorForm({
     taskTypeOptions && taskTypeOptions.length > 0 ? taskTypeOptions : TASK_TYPES;
   const availablePriorities =
     priorityOptions && priorityOptions.length > 0 ? priorityOptions : PRIORITIES;
+  const projects = projectOptions?.length ? projectOptions : PROJECTS;
 
   const matchedAssignee = useMemo(() => {
     const raw = (formValues.assignee || '').trim().toUpperCase();
@@ -97,6 +104,7 @@ export function EstimatorForm({
         <button
           type="button"
           onClick={onClearForm}
+          disabled={isSaving}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-teal-800 px-2.5 py-1.5 rounded-md hover:bg-teal-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 whitespace-nowrap shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -105,7 +113,7 @@ export function EstimatorForm({
       </div>
 
       {/* Form Body */}
-      <form onSubmit={handleSubmit} className="p-6 flex-1 flex flex-col gap-4" noValidate>
+      <form onSubmit={handleSubmit} className="p-6 flex-1 flex flex-col gap-4" noValidate inert={isSaving}>
         {/* Task Title (Required) */}
         <div>
           <div className="flex items-center justify-between mb-1.5">
@@ -251,35 +259,50 @@ export function EstimatorForm({
           </div>
         </div>
 
-        {/* Assignee (with autocomplete from dataset CSV) */}
-        <div>
-          <label htmlFor="assignee" className="block text-xs font-medium text-slate-700 mb-1.5">
-            Assignee
-          </label>
-          <input
-            id="assignee"
-            type="text"
-            list="assignee-options"
-            value={formValues.assignee ?? ''}
-            onChange={(e) => updateField('assignee', e.target.value)}
-            placeholder="e.g., A0044 or G0001"
-            className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 transition-colors"
-          />
-          <datalist id="assignee-options">
-            {assignees.map((item) => (
-              <option key={item.assigneeId} value={item.assigneeId}>
-                {item.assigneeId} — {formatDuration(item.assigneeAverageDays, { short: true })} avg (
-                {item.priorCompletedTasksUsed} prior tasks)
-              </option>
-            ))}
-          </datalist>
-          {matchedAssignee && (
-            <p className="mt-1.5 text-xs text-teal-800 tabular-nums">
-              History: {formatDuration(matchedAssignee.assigneeAverageDays, { short: true })} avg ·{' '}
-              {matchedAssignee.priorCompletedTasksUsed} prior tasks (
-              {matchedAssignee.averageSource === 'assignee' ? 'assignee history' : 'project fallback'})
-            </p>
-          )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="task-project" className="block text-xs font-medium text-slate-700 mb-1.5">
+              Project
+            </label>
+            <select
+              id="task-project"
+              value={formValues.project}
+              onChange={(e) => updateField('project', e.target.value as ProjectName)}
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 transition-colors"
+            >
+              {projects.map(project => <option key={project} value={project}>{project}</option>)}
+            </select>
+          </div>
+          {/* Assignee (with autocomplete from dataset CSV) */}
+          <div>
+            <label htmlFor="assignee" className="block text-xs font-medium text-slate-700 mb-1.5">
+              Assignee
+            </label>
+            <input
+              id="assignee"
+              type="text"
+              list="assignee-options"
+              value={formValues.assignee ?? ''}
+              onChange={(e) => updateField('assignee', e.target.value)}
+              placeholder="e.g., A0044 or G0001"
+              className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 transition-colors"
+            />
+            <datalist id="assignee-options">
+              {assignees.map((item) => (
+                <option key={item.assigneeId} value={item.assigneeId}>
+                  {item.assigneeId} — {formatDuration(item.assigneeAverageDays, { short: true })} avg (
+                  {item.priorCompletedTasksUsed} prior tasks)
+                </option>
+              ))}
+            </datalist>
+            {matchedAssignee && (
+              <p className="mt-1.5 text-xs text-teal-800 tabular-nums">
+                History: {formatDuration(matchedAssignee.assigneeAverageDays, { short: true })} avg ·{' '}
+                {matchedAssignee.priorCompletedTasksUsed} prior tasks (
+                {matchedAssignee.averageSource === 'assignee' ? 'assignee history' : 'project fallback'})
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Inline confirmation notice */}
@@ -301,7 +324,7 @@ export function EstimatorForm({
             className="w-full h-11 px-4 rounded-lg bg-teal-600 hover:bg-teal-800 active:bg-teal-900 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <Calculator className="w-4 h-4" aria-hidden="true" />
-            {isSubmitting ? 'Calculating...' : 'Estimate Time Needed'}
+            {isSubmitting && !isSaving ? 'Calculating...' : 'Estimate Time Needed'}
           </button>
 
           <button
@@ -311,7 +334,7 @@ export function EstimatorForm({
             className="w-full h-10 px-4 rounded-lg bg-white hover:bg-teal-50 disabled:opacity-60 text-teal-800 border border-teal-600/40 hover:border-teal-600 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <PlusCircle className="w-4 h-4" aria-hidden="true" />
-            Save &amp; Track Task
+            {isSaving ? 'Saving...' : 'Save & Track Task'}
           </button>
         </div>
       </form>
