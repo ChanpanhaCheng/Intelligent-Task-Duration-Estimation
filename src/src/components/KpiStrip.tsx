@@ -23,7 +23,7 @@ export function KpiStrip({ tasks, summary, loading = false }: KpiStripProps) {
   return (
     <section
       aria-label="Task summary and estimator accuracy"
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+      className="stagger-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
     >
       {/* KPI 1: Tracked & Historical Tasks */}
       <div className="bg-white border border-slate-200 border-l-[3px] border-l-teal-600 rounded-lg px-5 py-4">

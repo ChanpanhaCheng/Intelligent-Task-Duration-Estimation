@@ -1,1 +1,94 @@
-[]
+[
+  {
+    "id": "task-9121c09b41",
+    "issueKey": "OAK-8185",
+    "title": "fjodfd",
+    "description": "fjmuoiaj",
+    "taskType": "Bug Fix",
+    "priority": "High",
+    "priorityValue": 4,
+    "project": "Oak",
+    "workStartUtc": "2026-12-17T05:55:06.151Z",
+    "assignee": "A0019",
+    "assigneeAverageDays": 0.21,
+    "averageSource": "assignee",
+    "priorCompletedTasksUsed": 5,
+    "forecast": {
+      "issueKey": "OAK-8185",
+      "title": "fjodfd",
+      "description": "fjmuoiaj",
+      "isTitleOnly": false,
+      "taskType": "Bug Fix",
+      "priority": "High",
+      "priorityValue": 4,
+      "project": "Oak",
+      "assignee": "A0019",
+      "assigneeHistory": {
+        "assigneeId": "A0019",
+        "assigneeAverageDays": 0.21,
+        "averageSource": "assignee",
+        "priorCompletedTasksUsed": 5
+      },
+      "predictionAtUtc": "2026-12-17T05:55:06.151Z",
+      "estimatedDays": 1.82,
+      "targetCompletionUtc": "2026-12-19T01:35:54.151Z",
+      "baselineMedianDays": 0.94,
+      "deltaVsMedianDays": 0.88,
+      "ratioVsMedian": 1.94,
+      "interval80": {
+        "lowerDays": 0.24,
+        "upperDays": 10.26
+      },
+      "tailRisk": {
+        "level": "nominal",
+        "isOver7Days": false,
+        "isOver20Days": false,
+        "label": "Normal Timeline (Up to 7 days)",
+        "shortLabel": "Normal",
+        "note": "This estimate fits a normal short-to-medium turnaround. Keep in mind that 1 in 20 past tasks still take over 48 days."
+      },
+      "activeFeatures": "Title, Description, Type, Priority, Assignee History & Start Time",
+      "featureContributions": [
+        {
+          "label": "Assignee History",
+          "detail": "A0019 \u00b7 5.0 hrs avg (5 prior tasks, assignee history)",
+          "logDelta": -0.79
+        },
+        {
+          "label": "Task Type & Priority",
+          "detail": "Bug Fix \u00b7 High (level 4/5)",
+          "logDelta": -0.4
+        },
+        {
+          "label": "Keywords in Title",
+          "detail": "1 words in title",
+          "logDelta": 0.79
+        },
+        {
+          "label": "Project Track Record",
+          "detail": "Oak",
+          "logDelta": 0.04
+        },
+        {
+          "label": "Description Detail",
+          "detail": "1 words in description",
+          "logDelta": 0.0
+        },
+        {
+          "label": "Start Day & Time",
+          "detail": "Regular weekday start",
+          "logDelta": 0.0
+        }
+      ],
+      "modelMetadata": {
+        "mode": "fastapi-ridge-api",
+        "reference": "Dataset Median",
+        "challenger": "TF-IDF + Assignee Ridge",
+        "version": "ridge-tfidf-csv-v1"
+      }
+    },
+    "status": "in_progress",
+    "createdAtUtc": "2026-12-17T06:02:54.930Z",
+    "isHistorical": false
+  }
+]

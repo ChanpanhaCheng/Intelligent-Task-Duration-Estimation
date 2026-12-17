@@ -81,7 +81,7 @@ export default function App() {
   const navigate = (page: AppPage) => {
     setActivePage(page);
     window.history.pushState({}, '', `#/${page}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   useEffect(() => {
@@ -327,7 +327,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
       <TopNav activePage={activePage} onNavigate={navigate} />
 
-      <main className="flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+      <main key={activePage} className="page-enter flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
         {apiError && (
           <div
             role="alert"
@@ -373,7 +373,16 @@ export default function App() {
             <PageIntro eyebrow="New estimate" title="Estimate a task before work begins" description="Describe the task using the information available at the start of work. The forecast combines historical patterns with your task details." />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               <div className="lg:col-span-5 flex flex-col"><EstimatorForm formValues={formValues} assignees={assignees} taskTypeOptions={summary?.taskTypes} priorityOptions={summary?.priorities} isSubmitting={isSubmitting} onChange={handleFormChange} onEstimate={() => void handleEstimate()} onLogTask={() => void handleLogTaskFromForm()} onClearForm={handleClearForm} validationError={validationError} statusMessage={statusMessage} /></div>
-              <div className="lg:col-span-7 flex flex-col"><ForecastCard forecast={activeForecast} selectedTask={selectedTask} storageAvailable={!apiError} isUnsavedDraft={isUnsavedDraft} onLogCurrentForecast={() => void handleLogCurrentDraft()} /></div>
+              <div className="lg:col-span-7 flex flex-col">
+                <ForecastCard
+                  showDetails={false}    // Here to Hide and Unhide Details:
+                  forecast={activeForecast}
+                  selectedTask={selectedTask}
+                  storageAvailable={!apiError}
+                  isUnsavedDraft={isUnsavedDraft}
+                  onLogCurrentForecast={() => void handleLogCurrentDraft()}
+                />
+              </div>
             </div>
           </>
         )}
@@ -404,7 +413,7 @@ function MethodPage({ summary, onNavigate }: { summary: SummaryResponse | null; 
   ];
   return <>
     <PageIntro eyebrow="How it works" title="A planning aid grounded in historical work" description="This demo estimates elapsed calendar days from recorded work start to resolution. It is designed to support team conversations, not replace judgment." />
-    <div className="grid gap-4 md:grid-cols-3">{cards.map(([number, title, text]) => <article key={number} className="rounded-xl border border-slate-200 bg-white p-5"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-700">{number}</span><h3 className="mt-4 font-semibold text-slate-900">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
+    <div className="stagger-cards grid gap-4 md:grid-cols-3">{cards.map(([number, title, text]) => <article key={number} className="rounded-xl border border-slate-200 bg-white p-5"><span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-teal-50 text-sm font-bold text-teal-700">{number}</span><h3 className="mt-4 font-semibold text-slate-900">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{text}</p></article>)}</div>
     <div className="grid gap-6 lg:grid-cols-2"><section className="rounded-xl border border-slate-200 bg-white p-6"><h3 className="font-semibold text-slate-900">What powers the estimate?</h3><dl className="mt-4 divide-y divide-slate-100 text-sm"><div className="flex justify-between gap-4 py-3"><dt className="text-slate-500">Historical records</dt><dd className="font-medium text-slate-900">{summary?.totalTasks?.toLocaleString() ?? '—'} tracked tasks</dd></div><div className="flex justify-between gap-4 py-3"><dt className="text-slate-500">Prediction target</dt><dd className="font-medium text-slate-900">Elapsed calendar days</dd></div><div className="flex justify-between gap-4 py-3"><dt className="text-slate-500">Uncertainty</dt><dd className="font-medium text-slate-900">80% likely range</dd></div></dl></section><section className="rounded-xl border border-teal-100 bg-teal-50/60 p-6"><h3 className="font-semibold text-teal-950">Good to know</h3><p className="mt-3 text-sm leading-6 text-teal-900/80">New or unusual tasks can be harder to estimate. Use the range for planning buffers, and use completed tasks to improve the team’s intuition over time.</p><button type="button" onClick={() => onNavigate('estimate')} className="mt-5 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800">Try an estimate →</button></section></div>
   </>;
 }
