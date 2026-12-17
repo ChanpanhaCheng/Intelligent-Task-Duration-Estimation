@@ -1,0 +1,6 @@
+{
+  "case": "C/GB/median",
+  "cv_improvement": true,
+  "warning_model": "BalancedLR",
+  "warning_threshold": 0.3
+}
