@@ -1,8 +1,8 @@
 # Data Quality and Predictability Report
 
-## Version 1 · Four experiments on the 30-day file
+## Version 1 · Six experiments on the 30-day file
 
-The four numbered notebooks now use [cleaned_data_max30days.csv](../artifacts/preprocessing/cleaned_data_max30days.csv). The file has 1,296 tasks. We used 1,063 for training and set aside two whose outcomes were unavailable by the training cutoff. The 231 validation tasks include 227 that finished by the original deadline and four that finished later. The five earlier periods use the same start dates as before.
+The six numbered notebooks now use [cleaned_data_max30days.csv](../artifacts/preprocessing/cleaned_data_max30days.csv). The file has 1,296 tasks. We used 1,063 for training and set aside two whose outcomes were unavailable by the training cutoff. The 231 validation tasks include 227 that finished by the original deadline and four that finished later. The five earlier periods use the same start dates as before.
 
 Work start is called `prediction_at` in this file. We checked all timestamps against the original `actual_start_date`. We use the verified work-start records for changing fields such as title and assignee. The target is elapsed calendar days from work start to resolution.
 
@@ -14,6 +14,8 @@ Work start is called `prediction_at` in this file. We checked all timestamps aga
 | 2 · Feature engineering | FE8 combined two changes. It reduced average error by 0.009 days across earlier periods, but increased error by 0.003 days on the 231 later tasks. | [Notebook](2_experiment_advanced_feature_engineering.ipynb) · [Report](2_experiment_advanced_feature_engineering_report.md) |
 | 3 · Underfitting and overfitting | Shallower trees reduced average error by 0.008 days in the earlier periods. More complex settings did not reliably help. | [Notebook](3_experiment_underfitting_and_overfitting.ipynb) · [Report](3_experiment_underfitting_and_overfitting_report.md) |
 | 4 · Duration groups and warnings | The gradient boosting classifier led the 140 setups in the earlier periods. It reduced short-task error from 0.631 to 0.500 days, but overall error rose to 2.127 days. A separate warning caught 12 of 16 long tasks and raised 48 false alarms. | [Notebook](4_experiment_duration_classification_and_routing.ipynb) · [Report](4_experiment_duration_classification_and_routing_report.md) |
+| 5 · Prediction uncertainty and risk | Keeping M4's typical estimate (`P50`) frozen, `M4-Mixture` cut upper-bound pinball loss by 21.6% vs. historical percentiles (5/5 folds; weekly 95% CI +0.102 to +0.432 days). Conformalized `M4-Mixture+Cal` hit 79.7% (P80) and 88.3% (P90) coverage while tightening short-task bounds (6.83 → 5.57 days) and expanding long-task bounds (6.83 → 11.93 days). Calibrated `M4-Platt` >10d risk reached 0.333 PR-AUC and 0.0126 ECE, placing 13/16 long tasks in Medium/High risk while Low risk was 98.2% safe. | [Notebook](5_experiment_prediction_uncertainty_and_reliability.ipynb) · [Report](5_experiment_prediction_uncertainty_and_reliability_report.md) |
+| 6 · Final comparison and error analysis | Summarized E0 → Ridge → M4 → M4-Mixture+Cal → M4-Platt across separate objectives and analyzed all failure cases. All 3 missed Low-risk long tasks (`SLING-13188`, `OAK-12187`, `SLING-13070`) belonged to very fast developers (62–322 prior tasks, median 0.27–0.53d); 3 of 4 extreme (>20d) tasks were flagged as Medium risk but exceeded P90. | [Notebook](6_experiment_final_model_comparison_and_error_analysis.ipynb) · [Report](6_experiment_final_model_comparison_and_error_analysis_report.md) |
 
 ### Compare the same validation tasks
 

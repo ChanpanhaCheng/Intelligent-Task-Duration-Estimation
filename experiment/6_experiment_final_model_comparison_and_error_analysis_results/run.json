@@ -1,0 +1,14 @@
+{
+  "dataset": "cleaned_data_max30days.csv",
+  "dataset_sha256": "219413b8eed54961169d4265b6d008aa69bc442fc9865869c8d592956dfaf2f4",
+  "python": "3.11.9",
+  "counts": {
+    "total": 1296,
+    "train": 1063,
+    "val_mature": 227,
+    "val_observed": 231
+  },
+  "n_long_gt10": 16,
+  "n_extreme_gt20": 4,
+  "n_missed_low_risk_long": 3
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "cleaned_data_max30days.csv",
+  "dataset_sha256": "219413b8eed54961169d4265b6d008aa69bc442fc9865869c8d592956dfaf2f4",
+  "python": "3.14.0b2",
+  "seed": 42,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.8,
+    0.9
+  ],
+  "selected_quantile_model": "M4-Mixture",
+  "selected_risk_model": "M4-Platt",
+  "counts": {
+    "total": 1296,
+    "train": 1063,
+    "val_mature": 227,
+    "val_observed": 231
+  },
+  "feature_note": "M4 q50 and M4/BalancedLR class probabilities are loaded directly from saved Experiments 1 & 4 artifacts; GBR-Quantile, Linear-Quantile, BinaryLR-Platt, and GB-Platt use leakage-free work-start tabular, TF-IDF, and strictly prior historical features built directly from cleaned_data_max30days.csv."
+}
