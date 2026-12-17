@@ -15,7 +15,7 @@ export interface TaskCounts {
   tail_risk: number;
 }
 
-interface TaskHistoryTableProps {
+export interface TaskHistoryTableProps {
   tasks: TrackedTask[];
   total: number;
   page: number;
