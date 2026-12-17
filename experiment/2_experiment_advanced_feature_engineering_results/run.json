@@ -1,0 +1,100 @@
+{
+  "dataset": "cleaned_data_max30days.csv",
+  "split": {
+    "validation_start_utc": "2025-12-09T15:21:45.567000+00:00",
+    "development_end_utc": "2026-06-30T12:08:33.001000+00:00",
+    "candidate_sizes": {
+      "train": 1065,
+      "val": 231
+    },
+    "sizes": {
+      "train": 1063,
+      "val": 227
+    },
+    "label_maturity_exclusions": {
+      "train": 2,
+      "val": 4
+    },
+    "source": "cleaned_data_max30days.csv",
+    "sha256": "219413b8eed54961169d4265b6d008aa69bc442fc9865869c8d592956dfaf2f4",
+    "folds": [
+      {
+        "cutoff": "2024-05-23T09:31:14.920000+00:00",
+        "train": 173,
+        "score": 177
+      },
+      {
+        "cutoff": "2024-10-15T06:10:09.293000+00:00",
+        "train": 346,
+        "score": 180
+      },
+      {
+        "cutoff": "2025-01-09T14:12:49.199000+00:00",
+        "train": 528,
+        "score": 174
+      },
+      {
+        "cutoff": "2025-03-13T13:23:55.176000+00:00",
+        "train": 704,
+        "score": 174
+      },
+      {
+        "cutoff": "2025-07-14T05:56:50.285000+00:00",
+        "train": 879,
+        "score": 183
+      }
+    ]
+  },
+  "python": "3.14.1",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.2.0",
+    "torch": "2.15.0",
+    "sentence-transformers": "6.3.0"
+  },
+  "seed": 42,
+  "choices": {
+    "candidate": "FE8_M3",
+    "features": {
+      "FE0": [],
+      "FE1": [
+        "no_neighbors"
+      ],
+      "FE2": [
+        "FE2"
+      ],
+      "FE3": [
+        "FE3"
+      ],
+      "FE4": [
+        "FE4"
+      ],
+      "FE5": [
+        "FE5"
+      ],
+      "FE6": [
+        "FE6"
+      ],
+      "FE7": [
+        "FE7"
+      ],
+      "FE8": [
+        "no_neighbors",
+        "FE3"
+      ]
+    },
+    "combine_rule": "positive mean gain and at least 3 wins"
+  },
+  "sha256": {
+    "artifacts/preprocessing/cleaned_data_max30days.csv": "219413b8eed54961169d4265b6d008aa69bc442fc9865869c8d592956dfaf2f4",
+    "experiment/max30_comparison.py": "6516c3fc0cd2b44eb1cad828a76afd057a64dff422c54f32bbfc2544d4e2b1ff",
+    "experiment/max30_data.py": "a843c842cb27a341fc9e0a4126c1d21f240e9b16bf455a4e096ae1e64d4c6f88",
+    "experiment/numbered_evaluation.py": "b737f9f341b3eb2d5a6d89412f354d2ad7ede62d478d934d45ca482b6fa4808c",
+    "experiment/numbered_features.py": "5ca9e50d3585a90ad2056d19a0aaaf58f809fa910519c9aff1cb0488315746d0",
+    "experiment/numbered_reporting.py": "3e7ff62cf10e23cd83abeb7e62b69d8b0d9644ae8ebaa898a5f6dc4127500a0a",
+    "experiment/numbered_training.py": "155d06f04b810ef30a760a127e22b0053d89a2061b06decd2a7aa0ecb5857656"
+  }
+}

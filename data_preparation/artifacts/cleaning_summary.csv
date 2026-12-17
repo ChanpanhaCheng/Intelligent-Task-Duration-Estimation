@@ -1,0 +1,6 @@
+stage,rows,unique_developers,missing_descriptions,mean_days,median_days,min_days,max_days,note
+0_original_final_clean_csv,1542,58,654,2.8262,0.6797,2.2e-05,174.9899,Full Data/final-clean.csv (already pre-filtered by 1.5xIQR before split; includes 237 quarantined historical IDs)
+1_cleaned_development_candidates,1305,54,594,2.8794,0.676,2.2e-05,174.9899,After isolating 237 historical evaluation IDs and validating schema/timestamps/target
+2_train_all_eligible_mature,1072,49,522,2.9738,0.6588,2.2e-05,174.9899,prediction_at < validation_start AND resolved_at < validation_start (2 immature excluded)
+3_train_filtered_approved_rule,1071,48,521,2.8386,0.6564,2.2e-05,174.9899,After temporary non-Epic >90d exclusion (1 suspected reopened/stalled task removed)
+4_validation_mature_unchanged,227,23,71,2.2385,0.7315,4e-05,22.9242,"prediction_at in [validation_start, development_end) AND resolved_at < development_end (4 immature excluded; never target-filtered)"

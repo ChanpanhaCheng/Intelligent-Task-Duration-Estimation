@@ -1,0 +1,6 @@
+Dataset,Total Tasks,Unique Developers,Missing Descriptions,Missing Desc (%),Mean Duration (d),Median Duration (d),Min Duration (d),Max Duration (d),Tasks <= 1 hr,Tasks > 20 days,Excluded Records,Excluded (%)
+1. Original dataset (Data/final-clean.csv),1542,58,654,42.41,2.8262,0.6797,2.2e-05,174.9899,316,26,0,0.0
+2. Cleaned dataset (dev candidates),1305,54,594,45.52,2.8794,0.676,2.2e-05,174.9899,259,23,237,15.37
+3. Eligible training (before suspected reopened excl.),1072,49,522,48.69,2.9738,0.6588,2.2e-05,174.9899,208,19,2,0.19
+4. Filtered training (after approved excl.),1071,48,521,48.65,2.8386,0.6564,2.2e-05,174.9899,208,18,1,0.09
+5. Unchanged eligible validation,227,23,71,31.28,2.2385,0.7315,4e-05,22.9242,51,3,4,1.73
