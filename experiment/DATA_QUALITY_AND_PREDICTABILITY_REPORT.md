@@ -1,5 +1,37 @@
 # Data Quality and Predictability Report
 
+## Version 1 · Four experiments on the 30-day file
+
+The four numbered notebooks now use [cleaned_data_max30days.csv](../artifacts/preprocessing/cleaned_data_max30days.csv). The file has 1,296 tasks. We used 1,063 for training and set aside two whose outcomes were unavailable by the training cutoff. The 231 validation tasks include 227 that finished by the original deadline and four that finished later. The five earlier periods use the same start dates as before.
+
+Work start is called `prediction_at` in this file. We checked all timestamps against the original `actual_start_date`. We use the verified work-start records for changing fields such as title and assignee. The target is elapsed calendar days from work start to resolution.
+
+**The lower error on this file partly reflects which tasks remain.** Filtering used actual durations before splitting. The file excludes 34 of the earlier 265 validation tasks, including 16 that took 30 days or less. The model cannot know at work start which tasks will meet this condition. We kept the historical test IDs and future test separate.
+
+| Study | What we observed | Files |
+| --- | --- | --- |
+| 1 · Model robustness | M4 missed by 2.033 days on average, compared with 2.250 for the training median. Only four tasks ran over 20 days. | [Notebook](1_experiment_model_robustness_validation.ipynb) · [Report](1_experiment_model_robustness_validation_report.md) |
+| 2 · Feature engineering | FE8 combined two changes. It reduced average error by 0.009 days across earlier periods, but increased error by 0.003 days on the 231 later tasks. | [Notebook](2_experiment_advanced_feature_engineering.ipynb) · [Report](2_experiment_advanced_feature_engineering_report.md) |
+| 3 · Underfitting and overfitting | Shallower trees reduced average error by 0.008 days in the earlier periods. More complex settings did not reliably help. | [Notebook](3_experiment_underfitting_and_overfitting.ipynb) · [Report](3_experiment_underfitting_and_overfitting_report.md) |
+| 4 · Duration groups and warnings | The gradient boosting classifier led the 140 setups in the earlier periods. It reduced short-task error from 0.631 to 0.500 days, but overall error rose to 2.127 days. A separate warning caught 12 of 16 long tasks and raised 48 false alarms. | [Notebook](4_experiment_duration_classification_and_routing.ipynb) · [Report](4_experiment_duration_classification_and_routing_report.md) |
+
+### Compare the same validation tasks
+
+Average absolute error in days. Lower means a closer prediction. Both M4 models use the same settings.
+
+| Group | Tasks | Previous M4 | M4 trained on the new CSV |
+| --- | ---: | ---: | ---: |
+| Retained by the CSV | 231 | 2.132 | 2.033 |
+| All original tasks up to 30 days | 247 | 3.089 | 3.044 |
+| All original tasks over 30 days | 18 | 71.749 | 78.174 |
+| All original validation tasks | 265 | 7.753 | 8.147 |
+
+The new model's small gain on tasks up to 30 days is uncertain. On all 265 tasks average error increased by 0.395 days (weekly 95% range +0.022 to +0.756 days, calculated before rounding). Treat these as retrospective results. Keep the earlier model for comparison before deciding what to use on future tasks.
+
+[Matched results](1_experiment_model_robustness_validation_results/matched_errors.csv) · [Uncertainty ranges for days saved](1_experiment_model_robustness_validation_results/matched_intervals.csv) · [Previous four experiments and reports](previous_experiments_1_to_4_before_max30.zip)
+
+The following sections describe the earlier datasets and experiments. Their scores use different task populations.
+
 ## Historical audit of the IQR-filtered export
 
 The historical audit uses [final-clean.csv](../artifacts/preprocessing/final-clean.csv) as its primary dataset. The file contains 1,542 rows and 25 columns. It was produced by applying outcome-based IQR fences before partitioning. The results characterize retained tasks. The effect of this filtering is especially important when interpreting the long-duration results. [Archived filtering audit](duration_improvement/leakage_audit.md) · [Project context](../PROJECT_CONTEXT.md)

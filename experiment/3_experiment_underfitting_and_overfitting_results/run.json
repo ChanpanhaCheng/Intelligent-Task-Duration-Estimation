@@ -1,0 +1,70 @@
+{
+  "dataset": "cleaned_data_max30days.csv",
+  "dataset_sha256": "219413b8eed54961169d4265b6d008aa69bc442fc9865869c8d592956dfaf2f4",
+  "seed": 42,
+  "python": "3.14.1",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "sentence-transformers": "6.3.0"
+  },
+  "defaults": {
+    "depth": 2,
+    "C": 0.25,
+    "trees": 55
+  },
+  "settings": {
+    "Original": {},
+    "Depth 1": {
+      "depth": 1
+    },
+    "Depth 4": {
+      "depth": 4
+    },
+    "20 trees": {
+      "trees": 20
+    },
+    "150 trees": {
+      "trees": 150
+    },
+    "C 0.025": {
+      "C": 0.025
+    },
+    "C 2.5": {
+      "C": 2.5
+    }
+  },
+  "remove": {
+    "No text": [
+      "Title TF-IDF",
+      "Description TF-IDF",
+      "Title MiniLM",
+      "Description MiniLM",
+      "Text lengths",
+      "Description state",
+      "Semantic neighbors"
+    ],
+    "No history": [
+      "Assignee mean",
+      "Type and project history",
+      "Historical counts",
+      "Historical spread",
+      "Semantic neighbors"
+    ],
+    "No categories": [
+      "Categories"
+    ]
+  },
+  "hashes": {
+    "1_experiment_model_robustness_validation_results/predictions.csv": "415adc2dac7a20a48db83ca498053b4334c9c58b464534d751421c5099b9ccac",
+    "max30_data.py": "a843c842cb27a341fc9e0a4126c1d21f240e9b16bf455a4e096ae1e64d4c6f88",
+    "numbered_training.py": "155d06f04b810ef30a760a127e22b0053d89a2061b06decd2a7aa0ecb5857656",
+    "diagnostic_model.py": "344e2b101b65bc2877c084a1bae7755ee5687efc6be67813c8f6ac309833e8ca",
+    "diagnostic_report.py": "c7de84222b378f85f7718a3c4c2241bcc815965b6c4c2dd5a787641be59725c1",
+    "diagnostic_study.py": "485273afc2ccf6a7fc3f079b80871921f2b63d212c86188db79f241a368ed861",
+    "diagnostic_windows.py": "9c1a11d6650222930af57c25de05c822a25a7f9982693153c0c84ae824861134"
+  }
+}
